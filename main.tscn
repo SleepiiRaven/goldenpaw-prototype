@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://c2w3cmqnkal45"]
+
+[ext_resource type="Script" uid="uid://d05u3cmylmr7a" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dgbv7r0yrg4yk" path="res://chat/text_chat.tscn" id="2_1bvp3"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_h2yge")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ChatAnchor" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -228.0
+offset_right = 300.0
+offset_bottom = -1.0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/ChatAnchor"]
+layout_mode = 2
+text = "Chat"
+horizontal_alignment = 1
+
+[node name="TextChat" parent="CanvasLayer/ChatAnchor" instance=ExtResource("2_1bvp3")]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2

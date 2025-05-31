@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cs6ppl50i77e6"]
+
+[ext_resource type="Script" uid="uid://d3wxerdv8dmh0" path="res://game/bodyguard/bodyguard.gd" id="1_wwt3i"]
+[ext_resource type="Script" uid="uid://1ot28sby6r70" path="res://game/bodyguard/player.gd" id="2_j0dno"]
+[ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="3_j0dno"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6sq65"]
+size = Vector2(128, 128)
+
+[node name="Bodyguard" type="Node2D"]
+script = ExtResource("1_wwt3i")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1244.0
+offset_bottom = 734.0
+color = Color(0, 0, 0, 1)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(599, 326)
+motion_mode = 1
+script = ExtResource("2_j0dno")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("3_j0dno")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_6sq65")
+
+[node name="ItemSpawnLoc" type="Node2D" parent="."]
+position = Vector2(331, 243)
