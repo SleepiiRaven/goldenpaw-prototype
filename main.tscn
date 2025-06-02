@@ -9,19 +9,19 @@ script = ExtResource("1_h2yge")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="ChatAnchor" type="VBoxContainer" parent="CanvasLayer"]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -228.0
-offset_right = 300.0
-offset_bottom = -1.0
-grow_vertical = 0
+custom_minimum_size = Vector2(320, 0)
+offset_left = 56.0
+offset_top = 396.0
+offset_right = 376.0
+offset_bottom = 616.0
 
 [node name="Label" type="Label" parent="CanvasLayer/ChatAnchor"]
+custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 text = "Chat"
 horizontal_alignment = 1
 
 [node name="TextChat" parent="CanvasLayer/ChatAnchor" instance=ExtResource("2_1bvp3")]
-custom_minimum_size = Vector2(300, 200)
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 192)
 layout_mode = 2

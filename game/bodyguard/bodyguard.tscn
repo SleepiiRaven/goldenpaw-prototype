@@ -26,5 +26,7 @@ texture = ExtResource("3_j0dno")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 shape = SubResource("RectangleShape2D_6sq65")
 
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
 [node name="ItemSpawnLoc" type="Node2D" parent="."]
 position = Vector2(331, 243)

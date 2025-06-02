@@ -21,24 +21,24 @@ func take_item_bodyguard(item):
 func _enter_tree() -> void:
 	GDSync.disconnected.connect(disconnected)
 	
+	
+	%TextChat.load_chat()
+	
 	for client_id in GDSync.lobby_get_all_clients():
 		var instance
 		
 		print(GDSync.player_get_all_data(client_id))
-		
-		if GDSync.player_get_data(client_id, "role") == "merchant":
+		var role = GDSync.player_get_data(client_id, "role")
+		if role == "merchant":
 			instance = MERCHANT_SCENE.instantiate()
-		elif GDSync.player_get_data(client_id, "role") == "bodyguard":
+		elif role == "bodyguard":
 			instance = BODYGUARD_SCENE.instantiate()
 		else:
-			return
-			
+			continue
+		
 		add_child(instance)
-		GDSync.call_func_on(client_id, instance.show)
 		
 		GDSync.set_gdsync_owner(instance, client_id)
-
-	$ChatAnchor/DataTransfer.load_chat()
 
 func disconnected():
 	get_tree().change_scene_to_file("res://Menus/main_menu.tscn")

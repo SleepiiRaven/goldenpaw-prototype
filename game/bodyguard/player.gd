@@ -17,6 +17,11 @@ var health = 10
 var direction = Vector2.DOWN
 var current_velocity = Vector2.ZERO
 
+func _ready() -> void:
+	if !GDSync.is_gdsync_owner(self): return
+	
+	$Camera2D.make_current()
+
 func _physics_process(delta: float):
 	if !GDSync.is_gdsync_owner(self): return
 	
@@ -43,7 +48,7 @@ func start_roll():
 	is_rolling = true
 	roll_timer = roll_duration
 	roll_cooldown_timer = roll_cooldown
-	var input_vector = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var input_vector = Input.get_vector("left", "right", "up", "down")
 	if input_vector != Vector2.ZERO:
 		roll_direction = direction.normalized()
 	else:
@@ -51,7 +56,7 @@ func start_roll():
 	current_velocity = roll_direction * roll_speed
 
 func move(delta: float):
-	var input_vector = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var input_vector = Input.get_vector("left", "right", "up", "down")
 	if input_vector != Vector2.ZERO:
 		direction = input_vector.normalized()
 		if not is_rolling:

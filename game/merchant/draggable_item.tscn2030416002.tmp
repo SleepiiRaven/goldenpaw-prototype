@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://bud3kj6jkliwa"]
+
+[ext_resource type="Script" uid="uid://chqt6ewj8r8ml" path="res://game/merchant/draggable_item.gd" id="1_f7fb0"]
+[ext_resource type="PackedScene" uid="uid://kxt144fq1gi1" path="res://game/merchant/item.tscn" id="2_pgw6x"]
+
+[node name="DraggableItem" type="Control"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 50.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_f7fb0")
+
+[node name="Item" parent="." instance=ExtResource("2_pgw6x")]
+layout_mode = 1
+
+[connection signal="gui_input" from="Item" to="." method="_on_item_gui_input"]
+[connection signal="mouse_entered" from="Item" to="." method="_on_item_mouse_entered"]
+[connection signal="mouse_exited" from="Item" to="." method="_on_item_mouse_exited"]

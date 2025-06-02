@@ -81,13 +81,9 @@ func _on_bodyguard_pressed() -> void:
 	
 func set_role(pos):
 	if (merchant_icons[pos].visible):
-		print("nh,m")
 		GDSync.player_set_data("role", "merchant")
 	elif (bodyguard_icons[pos].visible):
-		print("nh,b")
 		GDSync.player_set_data("role", "bodyguard")
-	
-	print(GDSync.player_get_data(GDSync.get_client_id(), "role"))
 
 func changed_role():
 	if (!GDSync.is_host()): return

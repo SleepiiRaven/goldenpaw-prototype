@@ -1,15 +1,438 @@
-[gd_scene load_steps=2 format=3 uid="uid://cofj40k4umo18"]
+[gd_scene load_steps=7 format=3 uid="uid://cofj40k4umo18"]
 
 [ext_resource type="Script" uid="uid://d2wh23adkcdvs" path="res://game/merchant/merchant.gd" id="1_gb0to"]
+[ext_resource type="PackedScene" uid="uid://bud3kj6jkliwa" path="res://game/merchant/draggable_item.tscn" id="2_gb0to"]
+[ext_resource type="Script" uid="uid://xelnrin1jtu3" path="res://game/merchant/item_container.gd" id="2_nugnb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gb0to"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xtmu2"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_nugnb"]
 
 [node name="Merchant" type="Node2D"]
 script = ExtResource("1_gb0to")
 
-[node name="Button" type="Button" parent="."]
-offset_left = 518.0
-offset_top = 292.0
-offset_right = 603.0
-offset_bottom = 323.0
-text = "send item"
+[node name="Background" type="ColorRect" parent="."]
+clip_contents = true
+custom_minimum_size = Vector2(1152, 648)
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 1
+color = Color(0.35, 0.186317, 0.1365, 1)
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="GUI" type="VBoxContainer" parent="Background"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Spacer" type="Control" parent="Background/GUI"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="TopRow" type="HBoxContainer" parent="Background/GUI"]
+clip_contents = true
+layout_mode = 2
+alignment = 1
+
+[node name="JournalHolder" type="ColorRect" parent="Background/GUI/TopRow"]
+clip_contents = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 1
+color = Color(0.67, 0.46364, 0.3752, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/GUI/TopRow/JournalHolder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Background/GUI/TopRow/JournalHolder/VBoxContainer"]
+layout_mode = 2
+text = "Journal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Background/GUI/TopRow/JournalHolder/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+color = Color(0.91, 0.91, 0.7735, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/GUI/TopRow/JournalHolder/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/GUI/TopRow/JournalHolder/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Background/GUI/TopRow/JournalHolder/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacer" type="Control" parent="Background/GUI/TopRow"]
+clip_contents = true
+custom_minimum_size = Vector2(32, 320)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="TradingHolder" type="ColorRect" parent="Background/GUI/TopRow"]
+clip_contents = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 1
+color = Color(0.67, 0.46364, 0.3752, 1)
+
+[node name="Trading" type="VBoxContainer" parent="Background/GUI/TopRow/TradingHolder"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StockLabel" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 1
+text = "Stock"
+label_settings = SubResource("LabelSettings_gb0to")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StockHover" type="ColorRect" parent="Background/GUI/TopRow/TradingHolder/Trading"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.579545, 0.307779, 0.210364, 1)
+
+[node name="Stock" type="GridContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/StockHover"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+columns = 5
+script = ExtResource("2_nugnb")
+
+[node name="TradeWindow" type="HBoxContainer" parent="Background/GUI/TopRow/TradingHolder/Trading"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OfferHolder" type="VBoxContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/OfferHolder"]
+layout_mode = 2
+mouse_filter = 1
+text = "Offer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OfferHover" type="ColorRect" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/OfferHolder"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.579545, 0.307779, 0.210364, 1)
+
+[node name="Offer" type="GridContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/OfferHolder/OfferHover"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+columns = 2
+script = ExtResource("2_nugnb")
+
+[node name="RequestHolder" type="VBoxContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/RequestHolder"]
+layout_mode = 2
+mouse_filter = 1
+text = "Request"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RequestHover" type="ColorRect" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/RequestHolder"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.579545, 0.307779, 0.210364, 1)
+
+[node name="Request" type="GridContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/RequestHolder/RequestHover"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+columns = 2
+script = ExtResource("2_nugnb")
+
+[node name="ProgressBar" type="ProgressBar" parent="Background/GUI/TopRow/TradingHolder/Trading"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 1
+show_percentage = false
+
+[node name="Spacer2" type="Control" parent="Background/GUI/TopRow"]
+clip_contents = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="CustomerHolder" type="ColorRect" parent="Background/GUI/TopRow"]
+clip_contents = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 1
+color = Color(0.67, 0.46364, 0.3752, 1)
+
+[node name="Customer" type="VBoxContainer" parent="Background/GUI/TopRow/CustomerHolder"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CustomerName" type="Label" parent="Background/GUI/TopRow/CustomerHolder/Customer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_filter = 1
+text = "Name Namington"
+label_settings = SubResource("LabelSettings_xtmu2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CustomerClass" type="Label" parent="Background/GUI/TopRow/CustomerHolder/Customer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 1
+text = "Class"
+label_settings = SubResource("LabelSettings_gb0to")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Background/GUI/TopRow/CustomerHolder/Customer"]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Spacer2" type="Control" parent="Background/GUI"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="BottomRow" type="HBoxContainer" parent="Background/GUI"]
+clip_contents = true
+layout_mode = 2
+alignment = 1
+
+[node name="ChatLoc" type="Control" parent="Background/GUI/BottomRow"]
+clip_contents = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Spacer" type="Control" parent="Background/GUI/BottomRow"]
+clip_contents = true
+custom_minimum_size = Vector2(32, 216)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="InventoryHolder" type="ColorRect" parent="Background/GUI/BottomRow"]
+clip_contents = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 1
+color = Color(0.67, 0.46364, 0.3752, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/GUI/BottomRow/InventoryHolder"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer"]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 1
+text = "Inventory"
+label_settings = SubResource("LabelSettings_nugnb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InventoryHover" type="ColorRect" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.579545, 0.307779, 0.210364, 1)
+
+[node name="Inventory" type="GridContainer" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer/InventoryHover"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+offset_top = 4.0
+offset_right = 320.0
+offset_bottom = 189.0
+size_flags_vertical = 3
+columns = 4
+script = ExtResource("2_nugnb")
+
+[node name="DraggableItem" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer/InventoryHover/Inventory" instance=ExtResource("2_gb0to")]
+layout_mode = 2
+
+[node name="DraggableItem2" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer/InventoryHover/Inventory" instance=ExtResource("2_gb0to")]
+layout_mode = 2
+
+[node name="DraggableItem3" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer/InventoryHover/Inventory" instance=ExtResource("2_gb0to")]
+layout_mode = 2
+
+[node name="DraggableItem4" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer/InventoryHover/Inventory" instance=ExtResource("2_gb0to")]
+layout_mode = 2
+
+[node name="DraggableItem5" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer/InventoryHover/Inventory" instance=ExtResource("2_gb0to")]
+layout_mode = 2
+
+[node name="DraggableItem6" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer/InventoryHover/Inventory" instance=ExtResource("2_gb0to")]
+layout_mode = 2
+
+[node name="Spacer2" type="Control" parent="Background/GUI/BottomRow"]
+clip_contents = true
+custom_minimum_size = Vector2(32, 216)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="SendHolder" type="ColorRect" parent="Background/GUI/BottomRow"]
+clip_contents = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 1
+color = Color(0.67, 0.46364, 0.3752, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/GUI/BottomRow/SendHolder"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Send" type="VBoxContainer" parent="Background/GUI/BottomRow/SendHolder/HBoxContainer"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Background/GUI/BottomRow/SendHolder/HBoxContainer/Send"]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 1
+text = "Send"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SendHover" type="ColorRect" parent="Background/GUI/BottomRow/SendHolder/HBoxContainer/Send"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.579545, 0.307779, 0.210364, 1)
+
+[node name="Send" type="GridContainer" parent="Background/GUI/BottomRow/SendHolder/HBoxContainer/Send/SendHover"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 2
+script = ExtResource("2_nugnb")
+
+[node name="SendButton" type="Button" parent="Background/GUI/BottomRow/SendHolder/HBoxContainer/Send"]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 1
+text = "Send"
+
+[node name="InboxHolder" type="VBoxContainer" parent="Background/GUI/BottomRow/SendHolder/HBoxContainer"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Background/GUI/BottomRow/SendHolder/HBoxContainer/InboxHolder"]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 1
+text = "Inbox"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InboxHover" type="ColorRect" parent="Background/GUI/BottomRow/SendHolder/HBoxContainer/InboxHolder"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.579545, 0.307779, 0.210364, 1)
+
+[node name="Inbox" type="GridContainer" parent="Background/GUI/BottomRow/SendHolder/HBoxContainer/InboxHolder/InboxHover"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 2
+
+[connection signal="pressed" from="Background/GUI/BottomRow/SendHolder/HBoxContainer/Send/SendButton" to="." method="_on_send_button_pressed"]

@@ -1,7 +1,7 @@
 extends Node2D
 
 var items = {
-	"potato": preload("res://game/bodyguard/items/potato.tscn")
+	"": preload("res://game/bodyguard/items/potato.tscn")
 }
 
 func claim_item(item):
