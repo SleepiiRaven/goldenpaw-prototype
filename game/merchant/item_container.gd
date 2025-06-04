@@ -65,7 +65,7 @@ func _physics_process(_delta: float) -> void:
 					%CoinSelection/Slider.max_value = Global.curr_item.amount
 					%CoinSelection/CoinsChosen.connect("pressed", coins_chosen)
 				else:
-					Global.curr_item.get_node("Item/ColorRect").modulate = Color.RED
+					Global.curr_item.get_node("Item").modulate = Color.RED
 					Global.curr_item.get_node("Item").show()
 					Global.holder_instance.queue_free()
 			else:
@@ -75,7 +75,7 @@ func _physics_process(_delta: float) -> void:
 						
 					_add_item(Global.curr_item.item)
 				
-				Global.curr_item.get_node("Item/ColorRect").modulate = Color.RED
+				Global.curr_item.get_node("Item").modulate = Color.RED
 				Global.curr_item.get_node("Item").show()
 				Global.holder_instance.queue_free()
 	else:

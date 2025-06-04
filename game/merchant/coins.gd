@@ -10,12 +10,12 @@ func _on_item_mouse_entered() -> void:
 	if !GDSync.is_gdsync_owner(self): return
 	
 	item_hover = true
-	$Item/ColorRect.modulate = Color.RED
+	$Item.modulate = Color.RED
 
 func _on_item_mouse_exited() -> void:
 	if !GDSync.is_gdsync_owner(self): return
 	item_hover = false
-	$Item/ColorRect.modulate = Color.WHITE
+	$Item.modulate = Color.WHITE
 
 func _on_item_gui_input(event: InputEvent) -> void:
 	if !GDSync.is_gdsync_owner(self): return

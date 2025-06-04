@@ -25,6 +25,8 @@ func _ready() -> void:
 	
 	$Camera2D.make_current()
 	$UI/Label.text = "Health: " + str(health) + "/" + str(max_health)
+	
+	$Weapon/Sword.hold()
 
 func _physics_process(delta: float):
 	if !GDSync.is_gdsync_owner(self): return
