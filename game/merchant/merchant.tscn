@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://cofj40k4umo18"]
+[gd_scene load_steps=15 format=3 uid="uid://cofj40k4umo18"]
 
 [ext_resource type="Script" uid="uid://d2wh23adkcdvs" path="res://game/merchant/merchant.gd" id="1_gb0to"]
 [ext_resource type="Script" uid="uid://cnek4jaon36l2" path="res://game/merchant/journal.gd" id="2_fwvml"]
@@ -13,6 +13,10 @@
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_gb0to"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fllc8"]
+font_color = Color(0, 0, 0, 1)
+outline_size = 4
 
 [sub_resource type="LabelSettings" id="LabelSettings_xtmu2"]
 font_size = 24
@@ -269,9 +273,30 @@ columns = 2
 script = ExtResource("5_35rwl")
 can_move_to = [NodePath("../../../../StockHover/Stock")]
 
-[node name="HappinessLevel2" type="Control" parent="Background/GUI/TopRow/TradingHolder/Trading"]
+[node name="HappinessLevel" type="ProgressBar" parent="Background/GUI/TopRow/TradingHolder/Trading"]
+unique_name_in_owner = true
+modulate = Color(0.462745, 0.952941, 0, 1)
+clip_contents = true
+custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
+mouse_filter = 1
+min_value = -100.0
+step = 1.0
+value = -2.0
+show_percentage = false
 script = ExtResource("6_fllc8")
+
+[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/HappinessLevel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+label_settings = SubResource("LabelSettings_fllc8")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ConfirmTrade" type="Button" parent="Background/GUI/TopRow/TradingHolder/Trading"]
 layout_mode = 2
