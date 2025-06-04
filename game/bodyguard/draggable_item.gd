@@ -30,4 +30,4 @@ func _on_item_gui_input(event: InputEvent) -> void:
 			$Item.hide()
 
 func _ready():
-	$Item/Label.text = item
+	$Item.load_texture(item)

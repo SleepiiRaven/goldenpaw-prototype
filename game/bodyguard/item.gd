@@ -16,4 +16,4 @@ var items = [
 var item = items.pick_random()
 
 func _ready() -> void:
-	$Item/Label.text = item
+	$Item.load_texture(item)

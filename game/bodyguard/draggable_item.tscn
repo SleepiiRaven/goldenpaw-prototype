@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://2h3rfjbwwbrc"]
+[gd_scene load_steps=3 format=3 uid="uid://cf57besv4pka"]
 
 [ext_resource type="Script" uid="uid://drkrwqcj3dfxc" path="res://game/bodyguard/draggable_item.gd" id="1_jeuyp"]
 [ext_resource type="PackedScene" uid="uid://kxt144fq1gi1" path="res://game/merchant/item.tscn" id="2_jmiqv"]

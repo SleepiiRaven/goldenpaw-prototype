@@ -1,7 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://823jvk80vxdv"]
+[gd_scene load_steps=3 format=3 uid="uid://823jvk80vxdv"]
 
 [ext_resource type="Script" uid="uid://nd27wkc5hwr" path="res://game/bodyguard/weapon_drop.gd" id="1_4aqum"]
-[ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="2_hgx6j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6a4tu"]
 size = Vector2(32, 32)
@@ -11,8 +10,3 @@ script = ExtResource("1_4aqum")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_6a4tu")
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(1, 0.118719, 0.79785, 1)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_hgx6j")

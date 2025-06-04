@@ -3,12 +3,16 @@ extends Area2D
 var weight = 1
 var durability = 50
 var bullet = preload("res://game/bodyguard/player_bullet.tscn")
+var holding = false
+
+func hold():
+	holding = true
 
 func _physics_process(delta: float) -> void:
 	if !GDSync.is_gdsync_owner(self):
 		return
 	
-	if Input.is_action_just_pressed("click"):
+	if Input.is_action_just_pressed("click") and holding:
 		if !$BulletTimer.is_stopped():
 			return
 		

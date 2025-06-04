@@ -5,3 +5,6 @@ var weapon_types = {
 	"sword": preload("res://game/bodyguard/sword.tscn")
 }
 @export var weapon_type : PackedScene
+
+func _ready():
+	add_child(weapon_type.instantiate())

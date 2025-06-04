@@ -91,6 +91,7 @@ func _on_hurt_box_area_entered(area: Area2D) -> void:
 		
 		var weapon = area.weapon_type.instantiate()
 		weapon.position = Vector2(128, 0)
+		weapon.hold()
 		$Weapon.call_deferred("add_child", weapon)
 		
 		area.queue_free()

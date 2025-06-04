@@ -35,5 +35,5 @@ func change_size(new_size):
 	$Item/Amount.text = str(amount)
 
 func _ready():
-	$Item/Label.text = item
+	$Item.load_texture(item)
 	$Item/Amount.text = str(amount)
