@@ -1,0 +1,56 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgnujq7uhwtm4"]
+
+[ext_resource type="Script" uid="uid://xelnrin1jtu3" path="res://game/merchant/item_container.gd" id="1_rqf2u"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_oct1l"]
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="InventoryHolder" type="ColorRect" parent="."]
+clip_contents = true
+custom_minimum_size = Vector2(320, 108)
+offset_left = 416.0
+offset_top = 504.0
+offset_right = 736.0
+offset_bottom = 612.0
+mouse_filter = 1
+color = Color(0.67, 0.46364, 0.3752, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryHolder"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="InventoryHolder/VBoxContainer"]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 1
+text = "Inventory"
+label_settings = SubResource("LabelSettings_oct1l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InventoryHover" type="ColorRect" parent="InventoryHolder/VBoxContainer"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.579545, 0.307779, 0.210364, 1)
+
+[node name="Inventory" type="GridContainer" parent="InventoryHolder/VBoxContainer/InventoryHover"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+columns = 4
+script = ExtResource("1_rqf2u")

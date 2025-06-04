@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://chikx7ipcm66s" path="res://game/merchant/holder.gd" id="1_jydd3"]
 
-[node name="CardHolder" type="Control"]
+[node name="Holder" type="Control"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 3
 anchors_preset = 0

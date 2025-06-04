@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdea5h1ikkh08"]
+
+[ext_resource type="Texture2D" uid="uid://6em0ehdm4joh" path="res://assets/f_bullet.png" id="1_5jdyy"]
+[ext_resource type="Script" uid="uid://dg4mw2hheqwca" path="res://game/bodyguard/player_bullet.gd" id="1_mtc3f"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dd6ws"]
+radius = 5.0
+height = 34.0
+
+[node name="PlayerBullet" type="RigidBody2D" groups=["damage_enemies"]]
+modulate = Color(0.635294, 0, 1, 1)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_mtc3f")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1.19209e-07, 5.96046e-08)
+rotation = 1.5708
+scale = Vector2(0.016, 0.016)
+texture = ExtResource("1_5jdyy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_dd6ws")

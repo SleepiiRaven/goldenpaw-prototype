@@ -1,11 +1,13 @@
 extends Node2D
 
-var items = {
-	"": preload("res://game/bodyguard/items/potato.tscn")
-}
+var weapon_drop = preload("res://game/bodyguard/weapon_drop.tscn")
 
 func claim_item(item):
-	if items.get(item) != null:
-		var instance = items.get(item).instantiate()
-		instance.global_position = $ItemSpawnLoc.global_position
-		add_child(instance)
+	var instance = weapon_drop.instantiate()
+	instance.weapon_type = instance.weapon_types[item]
+	if instance.weapon_type == null:
+		instance.queue_free()
+		return
+		
+	instance.global_position = $Portal.global_position + Vector2(randi_range(-64, 64), randi_range(-64, 64))
+	add_child(instance)

@@ -25,7 +25,9 @@ func _on_item_gui_input(event: InputEvent) -> void:
 			holder_instance.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			holder_instance.offset = event.position
 			get_tree().get_root().get_node("Main/Merchant").add_child(holder_instance)
-			
 			Global.holder_instance = holder_instance
 			Global.curr_item = self
 			$Item.hide()
+
+func _ready():
+	$Item/Label.text = item

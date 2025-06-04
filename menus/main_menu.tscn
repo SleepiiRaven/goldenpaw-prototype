@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cdbh0pdnfm0i1"]
 
-[ext_resource type="Script" uid="uid://d0i04g6f5br1h" path="res://main_menu.gd" id="1_fu7sn"]
+[ext_resource type="Script" uid="uid://d0i04g6f5br1h" path="res://menus/main_menu.gd" id="1_fu7sn"]
 [ext_resource type="Theme" uid="uid://5whm1igkt23h" path="res://addons/GD-Sync/UI/ConfigMenu/GD-Theme.tres" id="2_jix8l"]
 
 [node name="MainMenu" type="Control"]

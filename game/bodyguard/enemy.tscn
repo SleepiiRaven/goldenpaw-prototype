@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://ivsdubsr3rag"]
+
+[ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="1_6i2om"]
+[ext_resource type="Script" uid="uid://damarq7x2wmqo" path="res://game/bodyguard/enemy.gd" id="1_bb6x1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bb6x1"]
+radius = 31.0
+height = 62.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uy7bt"]
+radius = 43.0
+height = 86.0
+
+[node name="Enemy" type="CharacterBody2D" groups=["damage_player"]]
+script = ExtResource("1_bb6x1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_6i2om")
+
+[node name="HitBox" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_bb6x1")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CapsuleShape2D_uy7bt")
+
+[connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
+[connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]

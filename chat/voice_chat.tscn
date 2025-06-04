@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://cx53rjln5ks6"]
+
+[ext_resource type="Script" uid="uid://cce7cr78rcu24" path="res://addons/GD-Sync/Scripts/Types/VoiceChat.gd" id="1_rhigt"]
+
+[node name="VoiceChat" type="Node2D"]
+
+[node name="VoiceChat" type="Node" parent="." node_paths=PackedStringArray("_output_player")]
+script = ExtResource("1_rhigt")
+_output_player = NodePath("../AudioStreamPlayer")
+metadata/_custom_type_script = "uid://cce7cr78rcu24"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
