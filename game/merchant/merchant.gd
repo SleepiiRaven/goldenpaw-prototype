@@ -102,14 +102,14 @@ func value(item) -> float:
 		price *= 1.5
 	if (likes[name_class].has(item_name)):
 		price *= 1.5
-	if (favored_to_buy == item_name):
-		price *= 1.5
+	#if (favored_to_buy == item_name):
+		#price *= 1.5
 	if (dislikes[last_name].has(item_name)):
 		price *= 0.5
 	if (dislikes[name_class].has(item_name)):
 		price *= 0.5
-	if (favored_to_sell == item_name):
-		price *= 0.5
+	#if (favored_to_sell == item_name):
+		#price *= 0.5
 	return price
 
 func _ready() -> void:
@@ -145,18 +145,18 @@ func next_customer() -> void:
 	coins_instance.amount = 100
 	%Stock.add_child(coins_instance)
 	
-	if %Stock.get_child_count() >= 1:
-		favored_to_sell = %Stock.get_children().pick_random().item
-	if %Inventory.get_child_count() >= 1:
-		favored_to_buy = %Inventory.get_children().pick_random().item
-	
-	for child in %Stock.get_children():
-		if child.item == favored_to_sell:
-			child.get_node("Item/Shiny").show()
-	
-	for child in %Inventory.get_children():
-		if child.item == favored_to_buy:
-			child.get_node("Item/Shiny").show()
+	#if %Stock.get_child_count() >= 1:
+		#favored_to_sell = %Stock.get_children().pick_random().item
+	#if %Inventory.get_child_count() >= 1:
+		#favored_to_buy = %Inventory.get_children().pick_random().item
+	#
+	#for child in %Stock.get_children():
+		#if child.item == favored_to_sell:
+			#child.get_node("Item/Shiny").show()
+	#
+	#for child in %Inventory.get_children():
+		#if child.item == favored_to_buy:
+			#child.get_node("Item/Shiny").show()
 
 
 func claim_item(item):

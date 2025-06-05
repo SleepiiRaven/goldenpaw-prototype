@@ -31,6 +31,10 @@ driver/enable_input=true
 GDSync="*res://addons/GD-Sync/MultiplayerClient.gd"
 Global="*res://global.gd"
 
+[display]
+
+window/stretch/mode="viewport"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/GD-Sync/plugin.cfg")
