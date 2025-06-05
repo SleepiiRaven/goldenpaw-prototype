@@ -42,3 +42,7 @@ func _enter_tree() -> void:
 
 func disconnected():
 	get_tree().change_scene_to_file("res://Menus/main_menu.tscn")
+
+func loss():
+	GDSync.change_scene("res://menus/loss.tscn")
+	

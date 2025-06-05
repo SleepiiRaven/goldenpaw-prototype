@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://tm7umt7yc1at"]
+
+[ext_resource type="Script" uid="uid://dpe73vftjrjem" path="res://game/merchant/clock_timer.gd" id="1_42w1t"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_f70da"]
+font_size = 24
+
+[node name="ClockTimer" type="Timer"]
+autostart = true
+script = ExtResource("1_42w1t")
+
+[node name="Clock" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.0
+offset_right = 24.0
+offset_bottom = 34.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "5:00"
+label_settings = SubResource("LabelSettings_f70da")
+horizontal_alignment = 1
+
+[connection signal="timeout" from="." to="." method="_on_clock_timer_timeout"]

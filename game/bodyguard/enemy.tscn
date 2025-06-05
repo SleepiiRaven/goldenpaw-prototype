@@ -11,7 +11,7 @@ height = 62.0
 radius = 43.0
 height = 86.0
 
-[node name="Enemy" type="CharacterBody2D" groups=["damage_player"]]
+[node name="Enemy" type="CharacterBody2D" groups=["damage_player", "enemy"]]
 script = ExtResource("1_bb6x1")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

@@ -1,7 +1,7 @@
 extends Area2D
 
 var weight = 1
-var durability = 50
+var durability = 40
 var bullet = preload("res://game/bodyguard/player_bullet.tscn")
 var holding = false
 

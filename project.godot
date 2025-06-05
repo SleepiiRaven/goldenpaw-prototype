@@ -38,6 +38,7 @@ enabled=PackedStringArray("res://addons/GD-Sync/plugin.cfg")
 [global_group]
 
 damage_enemies=""
+enemy=""
 
 [input]
 

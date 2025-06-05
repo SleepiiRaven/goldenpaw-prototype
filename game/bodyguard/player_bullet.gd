@@ -3,6 +3,7 @@ extends RigidBody2D
 @export var max_speed = 1000
 
 var damage = 1
+var kb = 200
 # General variables.
 var current_velocity = Vector2.ZERO
 

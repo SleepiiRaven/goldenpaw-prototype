@@ -3,7 +3,7 @@ extends Control
 @onready var holder = preload("res://game/merchant/holder.tscn")
 
 var item = "coins"
-var amount = 0
+var amount : int = 0
 var item_hover = false
 
 func _on_item_mouse_entered() -> void:	
@@ -26,6 +26,7 @@ func _on_item_gui_input(event: InputEvent) -> void:
 			holder_instance.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			holder_instance.offset = event.position
 			get_tree().get_root().get_node("Main/Merchant").add_child(holder_instance)
+			#get_tree().get_root().get_node("Merchant").add_child(holder_instance)
 			Global.holder_instance = holder_instance
 			Global.curr_item = self
 			$Item.hide()

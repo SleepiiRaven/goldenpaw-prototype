@@ -1,30 +1,40 @@
 extends CharacterBody2D
 
 @onready var player = get_tree().get_root().get_node("Main/Bodyguard/%Player")
+#@onready var player = get_tree().get_root().get_node("Bodyguard/%Player")
 @onready var item_scn = preload("res://game/bodyguard/item.tscn")
 @export var speed = 100
 @export var health = 5
 
+var knockback_velocity = Vector2.ZERO
+
 func _physics_process(delta: float) -> void:
-	if (global_position.distance_squared_to(player.global_position) > pow(620,2)):
+	if global_position.distance_squared_to(player.global_position) > pow(620, 2):
 		return
 	
-	velocity = lerp(velocity, global_position.direction_to(player.global_position) * speed, 1)
+	var move_velocity = global_position.direction_to(player.global_position) * speed
+	velocity = move_velocity + knockback_velocity
 	move_and_slide()
+	
+	# Slowly reduce knockback over time
+	knockback_velocity = lerp(knockback_velocity, Vector2.ZERO, 5 * delta)
 
 
 func _on_hurt_box_body_entered(body: Node2D) -> void:
 	if (body.is_in_group("damage_enemies")):
-		damage(body.damage)
+		damage(body.damage, body.kb, body.global_position)
 		body.hit()
 		
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	if (area.is_in_group("damage_enemies")):
-		damage(area.damage)
+		damage(area.damage, area.kb, area.global_position)
 		area.hit()
 
-func damage(amount):
+func damage(amount, kb, source : Vector2):
+	var kb_dir = (global_position - source).normalized()
+	knockback_velocity += kb_dir * kb
+	
 	health -= amount
 	if (health <= 0):
 		if (randi_range(0, 2) == 0):

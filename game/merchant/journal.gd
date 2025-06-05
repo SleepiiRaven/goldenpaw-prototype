@@ -30,11 +30,16 @@ func _on_cleric_pressed() -> void:
 
 
 func display(check):
-	var text = check + "'s Likes:\n- "
-	for like in get_tree().get_root().get_node("Main/Merchant").likes[check]:
-		text += get_tree().get_root().get_node("Main/Merchant").translation[like] + ", "
+	var merchant = get_tree().get_root().get_node("Main/Merchant")
+	#var merchant = get_tree().get_root().get_node("Merchant")
+	
+	var text : String = check + "'s Likes:\n- "
+	for like in merchant.likes[check]:
+		text += merchant.translation[like] + ", "
+	text = text.substr(0, text.length() - 2)
 	text += "\n" + check + "'s Dislike(s):\n- "
-	for dislike in get_tree().get_root().get_node("Main/Merchant").dislikes[check]:
-		text += get_tree().get_root().get_node("Main/Merchant").translation[dislike] + ", "
+	for dislike in merchant.dislikes[check]:
+		text += merchant.translation[dislike] + ", "
+	text = text.substr(0, text.length() - 2)
 		
 	$ColorRect/Label.text = text

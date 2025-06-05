@@ -13,6 +13,17 @@ func claim_item(item):
 	instance.global_position = $Portal.global_position + Vector2(randi_range(-64, 64), randi_range(-64, 64))
 	add_child(instance)
 
+func day_over():
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		if GDSync.is_gdsync_owner(enemy):
+			enemy.queue_free()
+	
+	%Player.health = %Player.max_health
+	
+	$EnemySpawnTimer.stop()
+
+func night_over():
+	$EnemySpawnTimer.start()
 
 func _on_enemy_spawn_timer_timeout() -> void:
 	for child in %EnemyEmitter.get_children():

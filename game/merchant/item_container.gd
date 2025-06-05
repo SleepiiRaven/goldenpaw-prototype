@@ -29,11 +29,7 @@ func coins_chosen():
 		%GreyOut.hide()
 		%GreyOut/CoinSelectionBG.hide()
 		return
-	
-	Global.curr_item.get_parent()._remove_coins(value)
-	
-	_add_coins(value)
-	
+
 	
 	Global.curr_item.get_node("Item").show()	
 	
@@ -55,6 +51,7 @@ func _physics_process(_delta: float) -> void:
 		var can_move_here = Global.curr_item.get_parent().can_move_to.has(self)
 		if can_move_here:
 			get_parent().color = Color("d68163")
+		
 		if !Input.is_action_pressed("click"):
 			
 			if Global.curr_item.is_in_group("coins"):
@@ -70,25 +67,10 @@ func _physics_process(_delta: float) -> void:
 					Global.holder_instance.queue_free()
 			else:
 				if get_rect().has_point(get_local_mouse_position()) and Global.curr_item.get_parent() != self and can_move_here:
-					Global.curr_item.get_parent()._remove_item(Global.curr_item.item)
 					Global.curr_item.reparent(self)
-						
-					_add_item(Global.curr_item.item)
 				
 				Global.curr_item.get_node("Item").modulate = Color.RED
 				Global.curr_item.get_node("Item").show()
 				Global.holder_instance.queue_free()
 	else:
 		get_parent().color = Color("944e36")
-
-func _add_coins(_amount):
-	pass
-
-func _add_item(_item):
-	pass
-	
-func _remove_coins(_amount):
-	pass
-
-func _remove_item(_item):
-	pass

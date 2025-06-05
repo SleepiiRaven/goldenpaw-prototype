@@ -110,4 +110,9 @@ func damage(number):
 		invulnerability_ticks = 1
 		$AnimationPlayer.play("invuln")
 		health -= 1
+		
+		if health < 0:
+			get_tree().get_root().get_node("Main").loss()
+			#get_tree().change_scene_to_file("res://menus/loss.tscn")
+		
 		$UI/Label.text = "Health: " + str(health) + "/" + str(max_health)

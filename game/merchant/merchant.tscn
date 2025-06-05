@@ -1,13 +1,11 @@
-[gd_scene load_steps=15 format=3 uid="uid://cofj40k4umo18"]
+[gd_scene load_steps=13 format=3 uid="uid://cofj40k4umo18"]
 
 [ext_resource type="Script" uid="uid://d2wh23adkcdvs" path="res://game/merchant/merchant.gd" id="1_gb0to"]
+[ext_resource type="PackedScene" uid="uid://tm7umt7yc1at" path="res://game/clock_timer.tscn" id="2_35rwl"]
 [ext_resource type="Script" uid="uid://cnek4jaon36l2" path="res://game/merchant/journal.gd" id="2_fwvml"]
 [ext_resource type="Script" uid="uid://xelnrin1jtu3" path="res://game/merchant/item_container.gd" id="2_nugnb"]
 [ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="3_f70da"]
 [ext_resource type="PackedScene" uid="uid://cx53rjln5ks6" path="res://chat/voice_chat.tscn" id="4_ex5g3"]
-[ext_resource type="Script" uid="uid://drx8sbpiadb36" path="res://game/merchant/offer.gd" id="4_fwvml"]
-[ext_resource type="Script" uid="uid://dkbgsoe4t61x7" path="res://game/merchant/request.gd" id="5_35rwl"]
-[ext_resource type="Script" uid="uid://cwqm12ni8piw7" path="res://game/merchant/happiness_level.gd" id="6_fllc8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fwvml"]
 font_color = Color(0, 0, 0, 1)
@@ -35,6 +33,9 @@ offset_right = 1152.0
 offset_bottom = 648.0
 mouse_filter = 1
 color = Color(0.35, 0.186317, 0.1365, 1)
+
+[node name="ClockTimer" parent="Background" instance=ExtResource("2_35rwl")]
+unique_name_in_owner = true
 
 [node name="GUI" type="VBoxContainer" parent="Background"]
 clip_contents = true
@@ -237,7 +238,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 columns = 2
-script = ExtResource("4_fwvml")
+script = ExtResource("2_nugnb")
 can_move_to = [NodePath("../../../../../../../BottomRow/InventoryHolder/VBoxContainer/InventoryHover/Inventory"), NodePath("../../../../../../../BottomRow/SendHolder/HBoxContainer/Send/SendHover/Send")]
 
 [node name="RequestHolder" type="VBoxContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow"]
@@ -270,33 +271,34 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 columns = 2
-script = ExtResource("5_35rwl")
+script = ExtResource("2_nugnb")
 can_move_to = [NodePath("../../../../StockHover/Stock")]
 
-[node name="HappinessLevel" type="ProgressBar" parent="Background/GUI/TopRow/TradingHolder/Trading"]
+[node name="PatienceBar" type="ProgressBar" parent="Background/GUI/TopRow/TradingHolder/Trading"]
 unique_name_in_owner = true
 modulate = Color(0.462745, 0.952941, 0, 1)
 clip_contents = true
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 mouse_filter = 1
-min_value = -100.0
-step = 1.0
-value = -2.0
+value = 100.0
 show_percentage = false
-script = ExtResource("6_fllc8")
 
-[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/HappinessLevel"]
+[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/PatienceBar"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "0"
+text = "Patience"
 label_settings = SubResource("LabelSettings_fllc8")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Background/GUI/TopRow/TradingHolder/Trading/PatienceBar"]
+wait_time = 0.5
+one_shot = true
 
 [node name="ConfirmTrade" type="Button" parent="Background/GUI/TopRow/TradingHolder/Trading"]
 layout_mode = 2
@@ -524,7 +526,7 @@ grow_horizontal = 2
 grow_vertical = 2
 columns = 2
 script = ExtResource("2_nugnb")
-can_move_to = [NodePath("../../../../../InventoryHolder/VBoxContainer/InventoryHover/Inventory")]
+can_move_to = [NodePath("../../../../../InventoryHolder/VBoxContainer/InventoryHover/Inventory"), NodePath("../../../../../../TopRow/TradingHolder/Trading/TradeWindow/OfferHolder/OfferHover/Offer")]
 
 [node name="GreyOut" type="ColorRect" parent="Background"]
 unique_name_in_owner = true
@@ -580,6 +582,7 @@ vertical_alignment = 1
 
 [node name="Slider" type="HSlider" parent="Background/GreyOut/CoinSelectionBG/CoinSelection"]
 layout_mode = 2
+step = 10.0
 ticks_on_borders = true
 
 [node name="CoinsChosen" type="Button" parent="Background/GreyOut/CoinSelectionBG/CoinSelection"]
@@ -595,6 +598,7 @@ text = "Done"
 [connection signal="pressed" from="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2/Rogue" to="Background/GUI/TopRow/JournalHolder/Journal" method="_on_rogue_pressed"]
 [connection signal="pressed" from="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2/Hunter" to="Background/GUI/TopRow/JournalHolder/Journal" method="_on_hunter_pressed"]
 [connection signal="pressed" from="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2/Cleric" to="Background/GUI/TopRow/JournalHolder/Journal" method="_on_cleric_pressed"]
+[connection signal="timeout" from="Background/GUI/TopRow/TradingHolder/Trading/PatienceBar/Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Background/GUI/TopRow/TradingHolder/Trading/ConfirmTrade" to="." method="_on_confirm_trade_pressed"]
 [connection signal="pressed" from="Background/GUI/BottomRow/SendHolder/HBoxContainer/Send/SendButton" to="." method="_on_send_button_pressed"]
 [connection signal="value_changed" from="Background/GreyOut/CoinSelectionBG/CoinSelection/Slider" to="." method="_on_slider_value_changed"]

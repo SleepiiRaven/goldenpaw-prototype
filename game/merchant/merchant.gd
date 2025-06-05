@@ -3,7 +3,6 @@ extends Node2D
 @onready var item_scn = preload("res://game/merchant/draggable_item.tscn")
 @onready var coins_scn = preload("res://game/merchant/coins.tscn")
 
-
 var items = [
 	"blue_gem",
 	"red_gem",
@@ -80,22 +79,28 @@ var sendable = [
 	"staff"
 ]
 
+var favored_to_sell
+var favored_to_buy
+
 var curr_customer = []
 
 var next = []
 
 func value(item) -> float:
+	var item_name = item.item
+	
 	var last_name = curr_customer[1]
 	var name_class = curr_customer[2]
 	
-	var price = 20
-	if (likes[last_name].has(item)):
+	var price
+	if (item_name != "coins"):
+		price = 100
+	else:
+		price = item.amount
+	
+	if (likes[last_name].has(item_name) or likes[name_class].has(item_name) or favored_to_buy == item_name):
 		price *= 1.5
-	if (likes[name_class].has(item)):
-		price *= 1.5
-	if (dislikes[last_name].has(item)):
-		price *= 0.5
-	if (dislikes[name_class].has(item)):
+	if (dislikes[last_name].has(item_name) or dislikes[name_class].has(item_name) or favored_to_sell == item_name):
 		price *= 0.5
 	
 	return price
@@ -103,15 +108,18 @@ func value(item) -> float:
 func _ready() -> void:
 	next = [first_names.pick_random(), last_names.pick_random(), classes.pick_random()]
 	
-	next_customer()
-	
 	for i in range(0, 3):
 		var item = items.pick_random()
 		var item_instance = item_scn.instantiate()
 		item_instance.item = item
 		%Inventory.add_child(item_instance)
+	
+	next_customer()
 
 func next_customer() -> void:
+	for child in %Inventory.get_children():
+		child.get_node("Item/Shiny").hide()
+	
 	curr_customer = next
 	var customer = curr_customer
 	next = [first_names.pick_random(), last_names.pick_random(), classes.pick_random()]
@@ -129,11 +137,27 @@ func next_customer() -> void:
 	var coins_instance = coins_scn.instantiate()
 	coins_instance.amount = 100
 	%Stock.add_child(coins_instance)
+	
+	if %Stock.get_child_count() >= 1:
+		favored_to_sell = %Stock.get_children().pick_random().item
+	if %Inventory.get_child_count() >= 1:
+		favored_to_buy = %Inventory.get_children().pick_random().item
+	
+	for child in %Stock.get_children():
+		if child.item == favored_to_sell:
+			child.get_node("Item/Shiny").show()
+	
+	for child in %Inventory.get_children():
+		if child.item == favored_to_buy:
+			child.get_node("Item/Shiny").show()
 
 
 func claim_item(item):
 	var item_instance = item_scn.instantiate()
 	item_instance.item = item
+	if item == favored_to_buy:
+		item_instance.get_node("Item/Shiny").show()
+	
 	%Inbox.add_child(item_instance)
 
 
@@ -148,8 +172,44 @@ func _on_slider_value_changed(amount: float) -> void:
 
 
 func _on_confirm_trade_pressed() -> void:
-	if %HappinessLevel.happiness <= -1:
-		return
+	var offer_value = get_value_items_in_container(%Offer)
+	var request_value = get_value_items_in_container(%Request)
+	
+	if (request_value <= offer_value):
+		trade()
+	else:
+		%PatienceBar.value -= (request_value - offer_value) / 3
+		
+		if (%PatienceBar.value < 1):
+			next_customer()
+		else:
+			counteroffer()
+
+func counteroffer():
+	$Background/GUI/TopRow/TradingHolder/Trading/ConfirmTrade.disabled = true
+	var request = %Request
+	
+	var offer_value = get_value_items_in_container(%Offer)
+	var request_value = get_value_items_in_container(request)
+	
+	for child in request.get_children():
+		if child.is_in_group("coins"):
+			remove_coins(child)
+			break
+	
+	if (request_value > offer_value):
+		%PatienceBar/Timer.start()
+		
+
+func remove_coins(child):
+	var amount_remove = randi_range(1, child.amount)
+	child.change_size(child.amount - amount_remove)
+	if (child.amount == 0):
+		child.queue_free()
+	add_coins(amount_remove, %Stock)
+
+func trade():
+	%PatienceBar.value = 100
 	
 	for child in %Stock.get_children():
 		child.queue_free()
@@ -161,7 +221,63 @@ func _on_confirm_trade_pressed() -> void:
 			child.queue_free()
 		else:
 			child.reparent(%Inventory)
+	next_customer()
+
+func get_value_items_in_container(container : GridContainer) -> int:
+	var total_value = 0
 	
-	%HappinessLevel.add_happiness(-%HappinessLevel.happiness)
+	for item in container.get_children():
+		value(item)
 	
+	return total_value
+
+func add_coins(value, scene):
+	var coin
+	for child in scene.get_children():
+		if child.is_in_group("coins"):
+			coin = child
+			break
+	
+	if coin == null:
+		var new_coins = coins_scn.instantiate()
+		new_coins.amount = value
+		scene.add_child(new_coins)
+	else:
+		coin.change_size(coin.amount + value)
+		
+func _on_timer_timeout() -> void: # counteroffer timer
+	var request = %Request
+	
+	var offer_value = get_value_items_in_container(%Offer)
+	var request_value = get_value_items_in_container(request)
+	
+	var item = request.get_children().pick_random()
+	if item.is_in_group("coins"):
+		remove_coins(item)
+	else:
+		item.reparent(%Stock)
+		
+	request_value = get_value_items_in_container(request)
+	
+	if (request_value > offer_value):
+		%PatienceBar/Timer.start()
+	else:
+		$Background/GUI/TopRow/TradingHolder/Trading/ConfirmTrade.disabled = false
+
+func day_over():
+	%PatienceBar.value = 100
+	$Background/GUI/TopRow/TradingHolder/Trading/ConfirmTrade.disabled = true
+	for child in %Stock.get_children():
+		child.queue_free()
+	for child in %Offer.get_children():
+		if child.is_in_group("coins"):
+			%Inventory.add_coins(child.amount)
+			child.queue_free()
+		else:
+			child.reparent(%Inventory)
+	for child in %Request.get_children():
+		child.queue_free()
+
+func night_over():
+	$Background/GUI/TopRow/TradingHolder/Trading/ConfirmTrade.disabled = false
 	next_customer()
