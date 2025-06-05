@@ -26,8 +26,8 @@ func night_over():
 	$EnemySpawnTimer.start()
 
 func _on_enemy_spawn_timer_timeout() -> void:
-	for child in %EnemyEmitter.get_children():
-		var enemy_instance = enemy.instantiate()
-		enemy_instance.global_position = child.global_position
-		add_child(enemy_instance)
+	var child = %EnemyEmitter.get_children().pick_random()
+	var enemy_instance = enemy.instantiate()
+	enemy_instance.global_position = child.global_position
+	add_child(enemy_instance)
 		

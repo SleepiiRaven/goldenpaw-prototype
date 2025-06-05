@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cofj40k4umo18"]
+[gd_scene load_steps=14 format=3 uid="uid://cofj40k4umo18"]
 
 [ext_resource type="Script" uid="uid://d2wh23adkcdvs" path="res://game/merchant/merchant.gd" id="1_gb0to"]
 [ext_resource type="PackedScene" uid="uid://tm7umt7yc1at" path="res://game/clock_timer.tscn" id="2_35rwl"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://xelnrin1jtu3" path="res://game/merchant/item_container.gd" id="2_nugnb"]
 [ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="3_f70da"]
 [ext_resource type="PackedScene" uid="uid://cx53rjln5ks6" path="res://chat/voice_chat.tscn" id="4_ex5g3"]
+[ext_resource type="PackedScene" uid="uid://cf57besv4pka" path="res://game/bodyguard/draggable_item.tscn" id="6_35rwl"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fwvml"]
 font_color = Color(0, 0, 0, 1)
@@ -431,6 +432,10 @@ size_flags_vertical = 3
 columns = 4
 script = ExtResource("2_nugnb")
 can_move_to = [NodePath("../../../../../TopRow/TradingHolder/Trading/TradeWindow/OfferHolder/OfferHover/Offer"), NodePath("../../../../SendHolder/HBoxContainer/Send/SendHover/Send")]
+
+[node name="DraggableItem" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer/InventoryHover/Inventory" instance=ExtResource("6_35rwl")]
+layout_mode = 2
+item = "sword"
 
 [node name="Spacer2" type="Control" parent="Background/GUI/BottomRow"]
 clip_contents = true

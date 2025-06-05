@@ -8,3 +8,4 @@ var weapon_types = {
 
 func _ready():
 	add_child(weapon_type.instantiate())
+ 
