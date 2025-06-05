@@ -98,11 +98,18 @@ func value(item) -> float:
 	else:
 		price = item.amount
 	
-	if (likes[last_name].has(item_name) or likes[name_class].has(item_name) or favored_to_buy == item_name):
+	if (likes[last_name].has(item_name)):
 		price *= 1.5
-	if (dislikes[last_name].has(item_name) or dislikes[name_class].has(item_name) or favored_to_sell == item_name):
+	if (likes[name_class].has(item_name)):
+		price *= 1.5
+	if (favored_to_buy == item_name):
+		price *= 1.5
+	if (dislikes[last_name].has(item_name)):
 		price *= 0.5
-	
+	if (dislikes[name_class].has(item_name)):
+		price *= 0.5
+	if (favored_to_sell == item_name):
+		price *= 0.5
 	return price
 
 func _ready() -> void:
@@ -227,7 +234,7 @@ func get_value_items_in_container(container : GridContainer) -> int:
 	var total_value = 0
 	
 	for item in container.get_children():
-		value(item)
+		total_value += value(item)
 	
 	return total_value
 
