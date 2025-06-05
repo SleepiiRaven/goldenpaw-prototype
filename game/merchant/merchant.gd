@@ -188,6 +188,18 @@ func _on_confirm_trade_pressed() -> void:
 		%PatienceBar.value -= (request_value - offer_value) / 3
 		
 		if (%PatienceBar.value < 1):
+			%PatienceBar.value = 100
+			$Background/GUI/TopRow/TradingHolder/Trading/ConfirmTrade.disabled = true
+			for child in %Stock.get_children():
+				child.queue_free()
+			for child in %Offer.get_children():
+				if child.is_in_group("coins"):
+					%Inventory.add_coins(child.amount)
+					child.queue_free()
+				else:
+					child.reparent(%Inventory)
+			for child in %Request.get_children():
+				child.queue_free()
 			next_customer()
 		else:
 			counteroffer()
@@ -237,7 +249,7 @@ func get_value_items_in_container(container : GridContainer) -> int:
 		total_value += value(item)
 	
 	return total_value
-
+	
 func add_coins(value, scene):
 	var coin
 	for child in scene.get_children():
