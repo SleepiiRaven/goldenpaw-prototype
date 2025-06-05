@@ -2,7 +2,7 @@ extends Control
 
 @onready var holder = preload("res://game/merchant/holder.tscn")
 
-var item = ""
+@export var item = ""
 var item_hover = false
 
 func _on_item_mouse_entered() -> void:	

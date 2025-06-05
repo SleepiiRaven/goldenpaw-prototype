@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://xelnrin1jtu3" path="res://game/merchant/item_container.gd" id="2_nugnb"]
 [ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="3_f70da"]
 [ext_resource type="PackedScene" uid="uid://cx53rjln5ks6" path="res://chat/voice_chat.tscn" id="4_ex5g3"]
-[ext_resource type="PackedScene" uid="uid://cf57besv4pka" path="res://game/bodyguard/draggable_item.tscn" id="6_35rwl"]
+[ext_resource type="PackedScene" uid="uid://bud3kj6jkliwa" path="res://game/merchant/draggable_item.tscn" id="6_35rwl"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fwvml"]
 font_color = Color(0, 0, 0, 1)
