@@ -1,10 +1,10 @@
-extends Control
+extends Node2D
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	if !GDSync.is_gdsync_owner(self): return
 	if !Input.is_action_pressed("click") and Global.holder_instance != null and Global.curr_item != null:
-		print(get_rect(), get_global_mouse_position())
-		if get_rect().has_point(get_global_mouse_position()):
+		var rect = Rect2(global_position, Vector2($Sprite2D.texture.get_width(), $Sprite2D.texture.get_height()) * $Sprite2D.scale)
+		if rect.has_point(get_global_mouse_position()):
 			get_tree().get_root().get_node("Main").send_item_to_merchant(Global.curr_item.item)
 			Global.holder_instance.queue_free()
 			Global.curr_item.queue_free()

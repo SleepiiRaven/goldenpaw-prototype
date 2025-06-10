@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://cs6ppl50i77e6"]
+[gd_scene load_steps=9 format=3 uid="uid://cs6ppl50i77e6"]
 
 [ext_resource type="Script" uid="uid://d3wxerdv8dmh0" path="res://game/bodyguard/bodyguard.gd" id="1_wwt3i"]
 [ext_resource type="PackedScene" uid="uid://d7tme7pgttan" path="res://game/bodyguard/player.tscn" id="2_qb0p4"]
 [ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="3_j0dno"]
+[ext_resource type="PackedScene" uid="uid://bdm68b1e0kkld" path="res://game/bodyguard/offscreen_pointer.tscn" id="5_k8pgd"]
 [ext_resource type="Script" uid="uid://bnu0ny4v312eh" path="res://game/bodyguard/portal.gd" id="5_qb0p4"]
 
 [sub_resource type="Animation" id="Animation_qb0p4"]
@@ -88,22 +89,8 @@ position = Vector2(1075, -15)
 [node name="Node2D8" type="Node2D" parent="Player/EnemyEmitter"]
 position = Vector2(813, -748)
 
-[node name="Portal" type="Control" parent="."]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 256.0
-offset_top = 128.0
-offset_right = 306.0
-offset_bottom = 178.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+[node name="Portal" type="Node2D" parent="."]
+position = Vector2(418, 191)
 script = ExtResource("5_qb0p4")
 
 [node name="Sprite2D" type="Sprite2D" parent="Portal"]
@@ -126,5 +113,7 @@ grow_vertical = 0
 text = "portal"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="OffscreenPointer" parent="Portal" instance=ExtResource("5_k8pgd")]
 
 [connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

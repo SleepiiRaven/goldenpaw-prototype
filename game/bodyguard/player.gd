@@ -28,7 +28,7 @@ func _ready() -> void:
 	
 	$Weapon/Sword.hold()
 
-func _physics_process(delta: float):
+func _process(delta: float):
 	if !GDSync.is_gdsync_owner(self): return
 	
 	if invulnerability_ticks > 0:

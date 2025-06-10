@@ -6,7 +6,7 @@ extends Node2D
 
 var last_rotation_direction = 1.0
 
-func _physics_process(delta):
+func _process(delta):
 	var direction = get_global_mouse_position() - global_position
 	var target_angle = direction.angle()
 	var angle_diff = wrapf(target_angle - rotation, -PI, PI)

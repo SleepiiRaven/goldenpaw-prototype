@@ -133,7 +133,6 @@ func next_customer() -> void:
 	
 	%Customer/Name.text = customer[0] + " " + customer[1]
 	%Customer/Class.text = customer[2]
-	%Customer/Next.text = "Next: " + next[0] + " " + next[1] + ", " + next[2]
 	# %Customer/Portrait.texture = customer[4]
 	for i in range(0, randi_range(2, 3)):
 		var item = items.pick_random()

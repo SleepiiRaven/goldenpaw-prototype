@@ -8,7 +8,7 @@ var holding = false
 func hold():
 	holding = true
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	if !GDSync.is_gdsync_owner(self):
 		return
 	

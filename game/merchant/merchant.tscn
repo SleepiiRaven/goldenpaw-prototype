@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://cofj40k4umo18"]
+[gd_scene load_steps=13 format=3 uid="uid://cofj40k4umo18"]
 
 [ext_resource type="Script" uid="uid://d2wh23adkcdvs" path="res://game/merchant/merchant.gd" id="1_gb0to"]
 [ext_resource type="PackedScene" uid="uid://tm7umt7yc1at" path="res://game/clock_timer.tscn" id="2_35rwl"]
@@ -19,8 +19,6 @@ outline_size = 4
 
 [sub_resource type="LabelSettings" id="LabelSettings_xtmu2"]
 font_size = 24
-
-[sub_resource type="LabelSettings" id="LabelSettings_rbehv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nugnb"]
 
@@ -354,16 +352,6 @@ layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("3_f70da")
 stretch_mode = 5
-
-[node name="Next" type="Label" parent="Background/GUI/TopRow/CustomerHolder/Customer"]
-clip_contents = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-mouse_filter = 1
-text = "Next: Name Namington, Class"
-label_settings = SubResource("LabelSettings_rbehv")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Spacer2" type="Control" parent="Background/GUI"]
 clip_contents = true

@@ -44,7 +44,7 @@ func coins_chosen():
 	%GreyOut/CoinSelectionBG.hide()
 	%CoinSelection/Slider.value = 0
 
-func _physics_process(_delta: float) -> void:
+func _process(_delta: float) -> void:
 	if !GDSync.is_gdsync_owner(self): return
 	if Global.holder_instance != null and Global.curr_item != null:
 	

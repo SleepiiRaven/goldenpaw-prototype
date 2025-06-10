@@ -8,7 +8,7 @@ extends CharacterBody2D
 
 var knockback_velocity = Vector2.ZERO
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	if global_position.distance_squared_to(player.global_position) > pow(620, 2):
 		return
 	

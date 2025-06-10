@@ -33,6 +33,8 @@ Global="*res://global.gd"
 
 [display]
 
+window/size/extend_to_title=true
+window/size/sharp_corners=true
 window/stretch/mode="viewport"
 
 [editor_plugins]
