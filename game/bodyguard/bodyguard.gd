@@ -1,6 +1,8 @@
 extends Node2D
 
 var weapon_drop = preload("res://game/bodyguard/weapon_drop.tscn")
+var enemy = preload("res://game/bodyguard/enemy.tscn")
+
 func claim_item(item):
 	var instance = weapon_drop.instantiate()
 	instance.weapon_type = instance.weapon_types[item]
@@ -22,4 +24,10 @@ func day_over():
 
 func night_over():
 	$EnemySpawnTimer.start()
+
+func _on_enemy_spawn_timer_timeout() -> void:
+	var child = %EnemyEmitter.get_children().pick_random()
+	var enemy_instance = enemy.instantiate()
+	enemy_instance.global_position = child.global_position
+	add_child(enemy_instance)
 		

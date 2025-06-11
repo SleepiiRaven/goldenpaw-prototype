@@ -3,31 +3,20 @@ extends CharacterBody2D
 @onready var item_scn = preload("res://game/bodyguard/draggable_item.tscn")
 
 @export var max_speed = 300
-@export var roll_speed = 600
+@export var roll_speed = 1200
 @export var roll_duration = 0.2
 @export var roll_cooldown = 1.0
-@export var jump_velocity = -800.0
-@export var gravity_force = 1200.0
-@export var coyote_time = 0.1
-@export var jump_buffer_time = 0.1
-@export var acceleration = 4000.0
-@export var friction = 3000.0
-@export var air_friction = 300.0
 
 var is_rolling = false
 var roll_timer = 0.0
 var roll_cooldown_timer = 0.0
 var roll_direction = Vector2.ZERO
 var invulnerability_ticks = 0.0
-var gravity = 0.0
 
 var max_health = 10
 var health = max_health
 
-var is_jumping = false
-var coyote_timer = 0.0
-var jump_buffer_timer = 0.0
-
+# General variables.
 var direction = Vector2.DOWN
 var current_velocity = Vector2.ZERO
 
@@ -39,27 +28,9 @@ func _ready() -> void:
 	
 	$Weapon/Sword.hold()
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float):
 	if !GDSync.is_gdsync_owner(self): return
-
-	handle_timers(delta)
-
-	if Input.is_action_just_pressed("jump"):
-		jump_buffer_timer = jump_buffer_time
-
-	if Input.is_action_just_pressed("dash") and roll_cooldown_timer <= 0 and not is_rolling:
-		start_roll()
-
-	move(delta)
-
-func start_roll():
-	is_rolling = true
-	roll_timer = roll_duration
-	roll_cooldown_timer = roll_cooldown
-	roll_direction = Vector2(Input.get_axis("left", "right"), 0).normalized()
-	current_velocity = roll_direction * roll_speed
-
-func handle_timers(delta: float) -> void: 
+	
 	if invulnerability_ticks > 0:
 		invulnerability_ticks -= delta
 		if invulnerability_ticks < 0:
@@ -69,46 +40,43 @@ func handle_timers(delta: float) -> void:
 				_on_hurt_box_area_entered(area)
 			for body in $HurtBox.get_overlapping_bodies():
 				_on_hurt_box_body_entered(body)
-
+	
 	if is_rolling:
 		roll_timer -= delta
-		if roll_timer <= 0:
-			is_rolling = false
+		
+	if roll_timer <= 0:
+		is_rolling = false
+	
+	move(delta)
 
 	if roll_cooldown_timer > 0:
 		roll_cooldown_timer -= delta
 
-	if is_on_floor():
-		coyote_timer = coyote_time
+	if Input.is_action_just_pressed("dash") and roll_cooldown_timer <= 0 and not is_rolling:
+		start_roll()
+
+func start_roll():
+	is_rolling = true
+	roll_timer = roll_duration
+	roll_cooldown_timer = roll_cooldown
+	var input_vector = Input.get_vector("left", "right", "up", "down")
+	if input_vector != Vector2.ZERO:
+		roll_direction = direction.normalized()
 	else:
-		coyote_timer -= delta
+		roll_direction = global_position.direction_to(get_global_mouse_position())
+	current_velocity = roll_direction * roll_speed
 
-	if jump_buffer_timer > 0:
-		jump_buffer_timer -= delta
-
-func move(delta: float) -> void:
-	var input_vector = Vector2(Input.get_axis("left", "right"), 0)
-	var target_speed = input_vector.x * max_speed
-
-	if not is_rolling:
-		if input_vector.x != 0:
-			current_velocity.x = move_toward(current_velocity.x, target_speed, acceleration * delta)
-		else:
-			var friction_to_use = friction if is_on_floor() else air_friction
-			current_velocity.x = move_toward(current_velocity.x, 0, friction_to_use * delta)
-
-	if not is_on_floor():
-		current_velocity.y += gravity_force * delta
-	else:
-		current_velocity.y = 0
-
-	if jump_buffer_timer > 0 and coyote_timer > 0:
-		current_velocity.y = jump_velocity
-		jump_buffer_timer = 0
-		coyote_timer = 0
-		is_jumping = true
+func move(_delta: float):
+	var input_vector = Input.get_vector("left", "right", "up", "down")
+	if input_vector != Vector2.ZERO:
+		direction = input_vector.normalized()
+		if not is_rolling:
+			current_velocity = direction * max_speed
+	elif not is_rolling:
+		current_velocity = Vector2.ZERO
 
 	velocity = current_velocity
+	#look_at(get_global_mouse_position())
 	move_and_slide()
 
 func _on_hurt_box_body_entered(body: Node2D) -> void:
