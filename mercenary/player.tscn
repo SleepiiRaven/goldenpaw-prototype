@@ -13,8 +13,8 @@ shader = ExtResource("2_k3sld")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_value = 0.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_eeqtd"]
-radius = 63.0317
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_82d1k"]
+size = Vector2(128, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0bcsa"]
 size = Vector2(128, 128)
@@ -74,7 +74,7 @@ script = ExtResource("4_uc8tq")
 position = Vector2(128, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_eeqtd")
+shape = SubResource("RectangleShape2D_82d1k")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
