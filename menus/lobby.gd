@@ -21,6 +21,9 @@ func _ready():
 #	Show players currently in the lobby
 	for clientID in GDSync.lobby_get_all_clients():
 		client_joined(clientID)
+		
+	
+	$ChatContainer/TextChat.load_chat()
 
 func host_changed(is_host : bool, _new_host_id : int):
 #	Update the buttons if the host changes

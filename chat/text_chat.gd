@@ -140,7 +140,16 @@ func _receive_message(text : String, channel : int, from : int, from_save : bool
 	if show_channel_id: message += "["+str(channel)+"]"
 	if show_usernames:
 		if show_client_colors:
-			message += "[[color="+GDSync.player_get_data(from, "Color", Color.WHITE).to_html(false)+"]"+GDSync.player_get_data(from, "Username", "Unkown")+"[/color]]"
+			var role = GDSync.player_get_data(from, "role", "Unkown")
+			var color
+			if (role == "merchant"):
+				color = Color.BROWN
+			elif role == "mercenary":
+				color = Color.REBECCA_PURPLE
+			else:
+				color = Color.WHITE
+				
+			message += "[[color="+color.to_html(false)+"]"+role+"[/color]]"
 		else:
 			message += "["+GDSync.player_get_data(from, "Username", "Unkown")+"]"
 	if show_channel_id || show_usernames: message += " "

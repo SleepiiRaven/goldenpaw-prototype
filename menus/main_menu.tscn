@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://cdbh0pdnfm0i1"]
+[gd_scene load_steps=3 format=3 uid="uid://bw1lld73fo44l"]
 
-[ext_resource type="Script" uid="uid://d0i04g6f5br1h" path="res://menus/main_menu.gd" id="1_fu7sn"]
+[ext_resource type="Script" uid="uid://dnhpk3xnao6vd" path="res://menus/main_menu.gd" id="1_fu7sn"]
 [ext_resource type="Theme" uid="uid://5whm1igkt23h" path="res://addons/GD-Sync/UI/ConfigMenu/GD-Theme.tres" id="2_jix8l"]
 
 [node name="MainMenu" type="Control"]
@@ -34,12 +34,10 @@ layout_mode = 2
 theme = ExtResource("2_jix8l")
 text = "CONNECT"
 
-[node name="Quit" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 75)
+[node name="CheckButton" type="CheckButton" parent="PanelContainer/CenterContainer/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("2_jix8l")
-text = "QUIT"
+text = "Dev Mode (do not click if testing)"
 
 [node name="Message" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -49,4 +47,4 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Connect" to="." method="_on_connect_pressed"]
-[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="toggled" from="PanelContainer/CenterContainer/VBoxContainer/CheckButton" to="." method="_on_check_button_toggled"]

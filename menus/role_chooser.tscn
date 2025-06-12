@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://mec3d1k56jmy"]
 
 [ext_resource type="Theme" uid="uid://5whm1igkt23h" path="res://addons/GD-Sync/UI/ConfigMenu/GD-Theme.tres" id="1_lltef"]
-[ext_resource type="Script" uid="uid://dryyxe5cfn7lu" path="res://menus/role_chooser.gd" id="2_a05dd"]
+[ext_resource type="Script" uid="uid://bn0j14x3utt67" path="res://menus/role_chooser.gd" id="2_a05dd"]
 
 [sub_resource type="Gradient" id="Gradient_lltef"]
 
@@ -77,11 +77,11 @@ layout_mode = 2
 texture = SubResource("GradientTexture2D_a05dd")
 stretch_mode = 2
 
-[node name="Bodyguard" type="Button" parent="VBoxContainer/CenterContainer/HBoxContainer/VBoxContainer2"]
+[node name="Mercenary" type="Button" parent="VBoxContainer/CenterContainer/HBoxContainer/VBoxContainer2"]
 custom_minimum_size = Vector2(250, 100)
 layout_mode = 2
 theme = ExtResource("1_lltef")
-text = "BODYGUARD"
+text = "MERCENARY"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -105,6 +105,6 @@ theme = ExtResource("1_lltef")
 text = "LEAVE"
 
 [connection signal="pressed" from="VBoxContainer/CenterContainer/HBoxContainer/VBoxContainer/Merchant" to="." method="_on_merchant_pressed"]
-[connection signal="pressed" from="VBoxContainer/CenterContainer/HBoxContainer/VBoxContainer2/Bodyguard" to="." method="_on_bodyguard_pressed"]
+[connection signal="pressed" from="VBoxContainer/CenterContainer/HBoxContainer/VBoxContainer2/Mercenary" to="." method="_on_mercenary_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Leave" to="." method="_on_leave_pressed"]

@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://ci5mib4acwil7"]
+
+[ext_resource type="Script" uid="uid://cqu7gmmp7u8jg" path="res://menus/dev_mode_menu.gd" id="1_bns8j"]
+[ext_resource type="Theme" uid="uid://5whm1igkt23h" path="res://addons/GD-Sync/UI/ConfigMenu/GD-Theme.tres" id="1_eqmet"]
+
+[node name="DevModeMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bns8j")
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1743, 0.1743, 0.21, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Merchant" type="Button" parent="ColorRect2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_eqmet")
+text = "Merchant"
+
+[node name="Mercenary" type="Button" parent="ColorRect2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_eqmet")
+text = "Mercenary"
+
+[connection signal="pressed" from="ColorRect2/VBoxContainer/Merchant" to="." method="_on_merchant_pressed"]
+[connection signal="pressed" from="ColorRect2/VBoxContainer/Mercenary" to="." method="_on_mercenary_pressed"]

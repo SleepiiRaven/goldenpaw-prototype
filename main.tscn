@@ -1,10 +1,18 @@
-[gd_scene load_steps=3 format=3 uid="uid://c2w3cmqnkal45"]
+[gd_scene load_steps=5 format=3 uid="uid://c2w3cmqnkal45"]
 
 [ext_resource type="Script" uid="uid://d05u3cmylmr7a" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dgbv7r0yrg4yk" path="res://chat/text_chat.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cofj40k4umo18" path="res://merchant/merchant.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cs6ppl50i77e6" path="res://mercenary/mercenary.tscn" id="3_7mycd"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_h2yge")
+
+[node name="Merchant" parent="." instance=ExtResource("2_lquwl")]
+visible = false
+
+[node name="Mercenary" parent="." instance=ExtResource("3_7mycd")]
+visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

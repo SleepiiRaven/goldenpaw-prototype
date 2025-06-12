@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bdm68b1e0kkld"]
+
+[ext_resource type="Script" uid="uid://blwr5lq52owge" path="res://mercenary/offscreen_pointer.gd" id="1_aqwbh"]
+[ext_resource type="Texture2D" uid="uid://b6d7c2nrotyow" path="res://assets/arrow.png" id="1_w6qhv"]
+
+[node name="OffscreenPointer" type="Node2D"]
+script = ExtResource("1_aqwbh")
+
+[node name="Pointer" type="Sprite2D" parent="."]
+texture = ExtResource("1_w6qhv")
+offset = Vector2(-16, 0)

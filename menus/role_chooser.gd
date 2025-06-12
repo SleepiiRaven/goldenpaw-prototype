@@ -5,7 +5,7 @@ extends PanelContainer
 	$VBoxContainer/CenterContainer/HBoxContainer/VBoxContainer/HBoxContainer/TextureRect2
 ]
 
-@onready var bodyguard_icons = [
+@onready var mercenary_icons = [
 	$VBoxContainer/CenterContainer/HBoxContainer/VBoxContainer2/HBoxContainer/TextureRect,
 	$VBoxContainer/CenterContainer/HBoxContainer/VBoxContainer2/HBoxContainer/TextureRect2
 ]
@@ -13,7 +13,7 @@ extends PanelContainer
 
 @onready var nums_to_merchant_icon = {
 }
-@onready var nums_to_bodyguard_icon = {
+@onready var nums_to_mercenary_icon = {
 }
 
 #func _init():
@@ -31,16 +31,16 @@ func _ready():
 	for node in merchant_icons:
 		GDSync.expose_node(node)
 		
-	for node in bodyguard_icons:
+	for node in mercenary_icons:
 		GDSync.expose_node(node)
 	
 	var clientID = GDSync.get_client_id()
 	
 	if GDSync.is_host():
-		nums_to_bodyguard_icon.set(clientID, bodyguard_icons[0])
+		nums_to_mercenary_icon.set(clientID, mercenary_icons[0])
 		nums_to_merchant_icon.set(clientID, merchant_icons[0])
 	else:
-		nums_to_bodyguard_icon.set(clientID, bodyguard_icons[1])
+		nums_to_mercenary_icon.set(clientID, mercenary_icons[1])
 		nums_to_merchant_icon.set(clientID, merchant_icons[1])
 
 func _on_start_pressed():
@@ -66,29 +66,29 @@ func _on_merchant_pressed() -> void:
 	
 	for clientID in GDSync.lobby_get_all_clients():
 		GDSync.call_func_on(clientID, nums_to_merchant_icon[changers_id].show)
-		GDSync.call_func_on(clientID, nums_to_bodyguard_icon[changers_id].hide)
+		GDSync.call_func_on(clientID, nums_to_mercenary_icon[changers_id].hide)
 	
 		GDSync.call_func_on(clientID, changed_role)
 
-func _on_bodyguard_pressed() -> void:
+func _on_mercenary_pressed() -> void:
 	var changers_id = GDSync.get_client_id()
 	
 	for clientID in GDSync.lobby_get_all_clients():
 		GDSync.call_func_on(clientID, nums_to_merchant_icon[changers_id].hide)
-		GDSync.call_func_on(clientID, nums_to_bodyguard_icon[changers_id].show)
+		GDSync.call_func_on(clientID, nums_to_mercenary_icon[changers_id].show)
 		
 		GDSync.call_func_on(clientID, changed_role)
 	
 func set_role(pos):
 	if (merchant_icons[pos].visible):
 		GDSync.player_set_data("role", "merchant")
-	elif (bodyguard_icons[pos].visible):
-		GDSync.player_set_data("role", "bodyguard")
+	elif (mercenary_icons[pos].visible):
+		GDSync.player_set_data("role", "mercenary")
 
 func changed_role():
 	if (!GDSync.is_host()): return
 	
-	if ((bodyguard_icons[0].visible and bodyguard_icons[1].visible) or (merchant_icons[0].visible and merchant_icons[1].visible) or (!bodyguard_icons[0].visible and !merchant_icons[0].visible) or (!bodyguard_icons[1].visible and !merchant_icons[1].visible)):
+	if ((mercenary_icons[0].visible and mercenary_icons[1].visible) or (merchant_icons[0].visible and merchant_icons[1].visible) or (!mercenary_icons[0].visible and !merchant_icons[0].visible) or (!mercenary_icons[1].visible and !merchant_icons[1].visible)):
 		$VBoxContainer/HBoxContainer/Start.disabled = true
 	else:
 		$VBoxContainer/HBoxContainer/Start.disabled = false
