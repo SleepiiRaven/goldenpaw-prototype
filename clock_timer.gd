@@ -1,4 +1,4 @@
-extends Timer
+extends Control
 
 
 var day_time = 300
@@ -6,6 +6,7 @@ var night_time = 20
 var day = true
 
 var time = day_time
+
 func _on_clock_timer_timeout() -> void:
 	time -= 1
 		

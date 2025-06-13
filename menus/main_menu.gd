@@ -7,6 +7,8 @@ func _ready():
 	
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
+	Global.is_multiplayer = true
+	
 func _on_connect_pressed() -> void:
 	if Global.is_multiplayer:
 		%Connect.disabled = true

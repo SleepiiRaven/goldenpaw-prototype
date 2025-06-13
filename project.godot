@@ -19,7 +19,7 @@ protectedMode=false
 [application]
 
 config/name="golden paw prototype"
-run/main_scene="uid://cdbh0pdnfm0i1"
+run/main_scene="uid://bw1lld73fo44l"
 config/features=PackedStringArray("4.4", "Forward Plus")
 
 [audio]
@@ -35,7 +35,6 @@ Global="*res://global.gd"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/size/mode=3
 window/size/extend_to_title=true
 window/size/sharp_corners=true
 window/stretch/mode="viewport"

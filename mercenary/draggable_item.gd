@@ -27,7 +27,7 @@ func _on_item_gui_input(event: InputEvent) -> void:
 			if Global.is_multiplayer:
 				get_tree().get_root().get_node("Main/Mercenary/Player/UI").add_child(holder_instance)
 			else:
-				get_tree().get_root().get_node("Mercenary/Player/UI").add_child(holder_instance)
+				get_tree().get_root().get_node("Mercenary/Player/Camera2D/UI").add_child(holder_instance)
 			Global.holder_instance = holder_instance
 			Global.curr_item = self
 			$Item.hide()

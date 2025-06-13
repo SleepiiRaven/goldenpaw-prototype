@@ -14,6 +14,9 @@ func _ready() -> void:
 		player = get_tree().get_root().get_node("Mercenary/%Player")
 
 func _process(delta: float) -> void:
+	if !player:
+		return
+	
 	if global_position.distance_squared_to(player.global_position) > pow(620, 2):
 		return
 	

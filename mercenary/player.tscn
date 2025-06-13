@@ -1,30 +1,136 @@
-[gd_scene load_steps=14 format=3 uid="uid://d7tme7pgttan"]
+[gd_scene load_steps=29 format=3 uid="uid://d7tme7pgttan"]
 
 [ext_resource type="Script" uid="uid://1ot28sby6r70" path="res://mercenary/player.gd" id="1_eeqtd"]
-[ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="2_0bcsa"]
+[ext_resource type="Texture2D" uid="uid://byd6mapka5fdj" path="res://assets/Die.png" id="2_cd8kw"]
 [ext_resource type="Shader" uid="uid://c6cnxheu0d6na" path="res://mercenary/flash_color.gdshader" id="2_k3sld"]
+[ext_resource type="Texture2D" uid="uid://b56tivnkp84je" path="res://assets/Idle.png" id="2_ntxyg"]
+[ext_resource type="Texture2D" uid="uid://yqgeldwe2h7y" path="res://assets/Run.png" id="3_1ayou"]
 [ext_resource type="PackedScene" uid="uid://cx53rjln5ks6" path="res://chat/voice_chat.tscn" id="3_k3sld"]
 [ext_resource type="PackedScene" uid="uid://dgnujq7uhwtm4" path="res://mercenary/ui.tscn" id="4_0bcsa"]
 [ext_resource type="Script" uid="uid://ee38ofa50mx3" path="res://mercenary/weapon.gd" id="4_uc8tq"]
 [ext_resource type="PackedScene" uid="uid://bjdfsejy48h6w" path="res://mercenary/sword.tscn" id="5_82d1k"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_uc8tq"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xpm3n"]
 shader = ExtResource("2_k3sld")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_value = 0.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_82d1k"]
-size = Vector2(128, 128)
+[sub_resource type="AtlasTexture" id="AtlasTexture_mblxm"]
+atlas = ExtResource("2_cd8kw")
+region = Rect2(0, 0, 512, 512)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0bcsa"]
-size = Vector2(128, 128)
+[sub_resource type="AtlasTexture" id="AtlasTexture_mq657"]
+atlas = ExtResource("2_cd8kw")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57sgh"]
+atlas = ExtResource("2_cd8kw")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7lrf"]
+atlas = ExtResource("2_cd8kw")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hrsl"]
+atlas = ExtResource("2_cd8kw")
+region = Rect2(2048, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onyt5"]
+atlas = ExtResource("2_cd8kw")
+region = Rect2(2560, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ayou"]
+atlas = ExtResource("2_ntxyg")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cd8kw"]
+atlas = ExtResource("2_ntxyg")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpm3n"]
+atlas = ExtResource("3_1ayou")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsy3d"]
+atlas = ExtResource("3_1ayou")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kodfp"]
+atlas = ExtResource("3_1ayou")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uao4t"]
+atlas = ExtResource("3_1ayou")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cs6fk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mblxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mq657")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57sgh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7lrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hrsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onyt5")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ayou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cd8kw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xpm3n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsy3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kodfp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uao4t")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1ayou"]
+radius = 26.0
+height = 68.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cd8kw"]
+radius = 26.0
+height = 108.0
 
 [sub_resource type="Animation" id="Animation_82d1k"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:material:shader_parameter/flash_value")
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_value")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -41,7 +147,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:material:shader_parameter/flash_value")
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_value")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -63,9 +169,12 @@ collision_mask = 2
 motion_mode = 1
 script = ExtResource("1_eeqtd")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-material = SubResource("ShaderMaterial_uc8tq")
-texture = ExtResource("2_0bcsa")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_xpm3n")
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_cs6fk")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Weapon" type="Node2D" parent="."]
 script = ExtResource("4_uc8tq")
@@ -74,9 +183,14 @@ script = ExtResource("4_uc8tq")
 position = Vector2(128, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_82d1k")
+position = Vector2(0, 25)
+shape = SubResource("CapsuleShape2D_1ayou")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
+[node name="UI" parent="Camera2D" instance=ExtResource("4_0bcsa")]
 
 [node name="VoiceChat" parent="." instance=ExtResource("3_k3sld")]
 
@@ -85,18 +199,9 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
-shape = SubResource("RectangleShape2D_0bcsa")
-
-[node name="UI" parent="." instance=ExtResource("4_0bcsa")]
-
-[node name="Label" type="Label" parent="UI"]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -63.0
-offset_right = 139.0
-grow_vertical = 0
-text = "Health: 10/10"
+position = Vector2(0, 8)
+shape = SubResource("CapsuleShape2D_cd8kw")
+debug_color = Color(0.739335, 0.00328391, 1.92523e-07, 0.42)
 
 [node name="Timer" type="Timer" parent="."]
 
@@ -105,5 +210,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_k3sld")
 }
 
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
 [connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]

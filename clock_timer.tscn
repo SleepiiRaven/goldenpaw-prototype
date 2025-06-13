@@ -5,11 +5,13 @@
 [sub_resource type="LabelSettings" id="LabelSettings_f70da"]
 font_size = 24
 
-[node name="ClockTimer" type="Timer"]
-autostart = true
+[node name="ClockTimer" type="Control"]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_42w1t")
 
 [node name="Clock" type="Label" parent="."]
+layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -23,4 +25,7 @@ text = "5:00"
 label_settings = SubResource("LabelSettings_f70da")
 horizontal_alignment = 1
 
-[connection signal="timeout" from="." to="." method="_on_clock_timer_timeout"]
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_clock_timer_timeout"]
