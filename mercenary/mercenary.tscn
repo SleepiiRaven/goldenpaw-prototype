@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cs6ppl50i77e6"]
+[gd_scene load_steps=15 format=3 uid="uid://cs6ppl50i77e6"]
 
 [ext_resource type="Script" uid="uid://d3wxerdv8dmh0" path="res://mercenary/mercenary.gd" id="1_u4c76"]
 [ext_resource type="PackedScene" uid="uid://d7tme7pgttan" path="res://mercenary/player.tscn" id="2_5qqoc"]
@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="4_fqbmi"]
 [ext_resource type="PackedScene" uid="uid://bdm68b1e0kkld" path="res://mercenary/offscreen_pointer.tscn" id="5_o7xu8"]
 [ext_resource type="PackedScene" uid="uid://b7sgg86bdvi1e" path="res://mercenary/rooms/room_001.tscn" id="10_3fto0"]
-[ext_resource type="PackedScene" uid="uid://ivsdubsr3rag" path="res://mercenary/enemy.tscn" id="10_l38vv"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dpqmg"]
 
@@ -162,12 +161,6 @@ shape = SubResource("WorldBoundaryShape2D_dpqmg")
 libraries = {
 &"": SubResource("AnimationLibrary_3fto0")
 }
-
-[node name="Enemy" parent="." instance=ExtResource("10_l38vv")]
-position = Vector2(677, 254)
-
-[node name="Enemy2" parent="." instance=ExtResource("10_l38vv")]
-position = Vector2(-313, 254)
 
 [node name="Room001" parent="." instance=ExtResource("10_3fto0")]
 

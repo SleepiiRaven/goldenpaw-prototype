@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=4 uid="uid://c8jumlki16bek"]
+[gd_scene load_steps=8 format=4 uid="uid://c8jumlki16bek"]
 
 [ext_resource type="PackedScene" uid="uid://c2iyrq5wkk5ib" path="res://mercenary/rooms/room_transition.tscn" id="1_vqbhb"]
 [ext_resource type="Script" uid="uid://bke1ntson0e26" path="res://mercenary/rooms/transitions.gd" id="2_c5b83"]
 [ext_resource type="Texture2D" uid="uid://ddvqj1fl4tm02" path="res://assets/Free/Terrain_and_Props.png" id="2_qj48o"]
+[ext_resource type="PackedScene" uid="uid://ivsdubsr3rag" path="res://mercenary/enemy.tscn" id="4_c5b83"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vpn6i"]
 height = 102.0
@@ -520,5 +521,8 @@ tile_set = SubResource("TileSet_pl2f7")
 [node name="DoorEnableTimer" type="Timer" parent="."]
 one_shot = true
 autostart = true
+
+[node name="Enemy" parent="." instance=ExtResource("4_c5b83")]
+position = Vector2(-475, 243)
 
 [connection signal="timeout" from="DoorEnableTimer" to="Transitions" method="_on_door_enable_timer_timeout"]
