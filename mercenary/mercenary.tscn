@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://cs6ppl50i77e6"]
+[gd_scene load_steps=10 format=3 uid="uid://cs6ppl50i77e6"]
 
 [ext_resource type="Script" uid="uid://d3wxerdv8dmh0" path="res://mercenary/mercenary.gd" id="1_u4c76"]
 [ext_resource type="PackedScene" uid="uid://d7tme7pgttan" path="res://mercenary/player.tscn" id="2_5qqoc"]
@@ -8,63 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dk5p3ek6jrd3f" path="res://assets/Free/BG_1.png" id="4_3fto0"]
 [ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="4_fqbmi"]
 [ext_resource type="PackedScene" uid="uid://bdm68b1e0kkld" path="res://mercenary/offscreen_pointer.tscn" id="5_o7xu8"]
-[ext_resource type="PackedScene" uid="uid://b7sgg86bdvi1e" path="res://mercenary/rooms/room_001.tscn" id="10_3fto0"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dpqmg"]
-
-[sub_resource type="Animation" id="Animation_3fto0"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Player/Camera2D/UI/ColorRect:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_l38vv"]
-resource_name = "fade_out"
-length = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Player/Camera2D/UI/ColorRect:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_dpqmg"]
-resource_name = "fade_to_black"
-length = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Player/Camera2D/UI/ColorRect:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_3fto0"]
-_data = {
-&"RESET": SubResource("Animation_3fto0"),
-&"fade_out": SubResource("Animation_l38vv"),
-&"fade_to_black": SubResource("Animation_dpqmg")
-}
+[ext_resource type="Script" uid="uid://duquyafc80msq" path="res://mercenary/room_manager.gd" id="10_l38vv"]
 
 [node name="Mercenary" type="Node2D"]
 script = ExtResource("1_u4c76")
@@ -101,7 +45,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("4_3fto0")
 
 [node name="Portal" type="Node2D" parent="."]
-position = Vector2(418, 191)
+position = Vector2(-25, 421)
 script = ExtResource("3_d8di8")
 
 [node name="Sprite2D" type="Sprite2D" parent="Portal"]
@@ -129,7 +73,7 @@ vertical_alignment = 1
 
 [node name="Player" parent="." groups=["player"] instance=ExtResource("2_5qqoc")]
 unique_name_in_owner = true
-position = Vector2(312, 357)
+position = Vector2(-384, 328)
 motion_mode = 0
 slide_on_ceiling = false
 
@@ -149,26 +93,8 @@ grow_vertical = 2
 mouse_filter = 1
 color = Color(0, 0, 0, 1)
 
-[node name="WorldBoundaries" type="Area2D" parent="."]
-position = Vector2(798, 817)
-collision_layer = 3
-collision_mask = 3
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundaries"]
-shape = SubResource("WorldBoundaryShape2D_dpqmg")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_3fto0")
-}
-
-[node name="Room001" parent="." instance=ExtResource("10_3fto0")]
-
-[node name="TransitionTimer" type="Timer" parent="."]
-one_shot = true
-
-[connection signal="body_entered" from="WorldBoundaries" to="." method="_on_world_boundaries_body_entered"]
-[connection signal="timeout" from="TransitionTimer" to="." method="_on_transition_timer_timeout"]
+[node name="RoomManager" type="Node2D" parent="."]
+script = ExtResource("10_l38vv")
 
 [editable path="Player"]
 [editable path="Player/Camera2D/UI"]

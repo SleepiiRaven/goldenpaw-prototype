@@ -188,7 +188,7 @@ shape = SubResource("CapsuleShape2D_1ayou")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
-position_smoothing_speed = 10.0
+position_smoothing_speed = 7.6
 
 [node name="UI" parent="Camera2D" instance=ExtResource("4_0bcsa")]
 

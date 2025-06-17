@@ -1,0 +1,100 @@
+[gd_scene load_steps=10 format=3 uid="uid://cs6ppl50i77e6"]
+
+[ext_resource type="Script" uid="uid://d3wxerdv8dmh0" path="res://mercenary/mercenary.gd" id="1_u4c76"]
+[ext_resource type="PackedScene" uid="uid://d7tme7pgttan" path="res://mercenary/player.tscn" id="2_5qqoc"]
+[ext_resource type="Texture2D" uid="uid://dgpmkyr073noo" path="res://assets/Free/BG_3.png" id="2_dpqmg"]
+[ext_resource type="Script" uid="uid://bnu0ny4v312eh" path="res://mercenary/portal.gd" id="3_d8di8"]
+[ext_resource type="Texture2D" uid="uid://ckxcq6bh22lep" path="res://assets/Free/BG_2.png" id="3_l38vv"]
+[ext_resource type="Texture2D" uid="uid://dk5p3ek6jrd3f" path="res://assets/Free/BG_1.png" id="4_3fto0"]
+[ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="4_fqbmi"]
+[ext_resource type="PackedScene" uid="uid://bdm68b1e0kkld" path="res://mercenary/offscreen_pointer.tscn" id="5_o7xu8"]
+[ext_resource type="Script" uid="uid://duquyafc80msq" path="res://mercenary/room_manager.gd" id="10_l38vv"]
+
+[node name="Mercenary" type="Node2D"]
+script = ExtResource("1_u4c76")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(-429, 253)
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(6144, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+scale = Vector2(3, 3)
+texture = ExtResource("2_dpqmg")
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(-429, 253)
+motion_scale = Vector2(0.2, 0.2)
+motion_mirroring = Vector2(5451, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
+position = Vector2(-115.5, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("3_l38vv")
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(-429, 253)
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(5787, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3"]
+position = Vector2(-59.5, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("4_3fto0")
+
+[node name="Portal" type="Node2D" parent="."]
+position = Vector2(-25, 421)
+script = ExtResource("3_d8di8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Portal"]
+modulate = Color(0.908, 0.08, 1, 1)
+position = Vector2(25, 25)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_fqbmi")
+
+[node name="Label" type="Label" parent="Portal/Sprite2D"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -62.5
+offset_top = -90.5
+offset_right = -62.5
+offset_bottom = -67.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "portal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OffscreenPointer" parent="Portal" instance=ExtResource("5_o7xu8")]
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("2_5qqoc")]
+unique_name_in_owner = true
+position = Vector2(-312, 296)
+motion_mode = 0
+slide_on_ceiling = false
+
+[node name="ColorRect" type="ColorRect" parent="Player/Camera2D/UI" index="0"]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+custom_minimum_size = Vector2(1280, 720)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2659.0
+offset_top = -2303.0
+offset_right = 3016.0
+offset_bottom = 2761.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="RoomManager" type="Node2D" parent="."]
+script = ExtResource("10_l38vv")
+
+[editable path="Player"]
+[editable path="Player/Camera2D/UI"]

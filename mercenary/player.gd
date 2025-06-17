@@ -14,6 +14,8 @@ extends CharacterBody2D
 @export var friction = 3000.0
 @export var air_friction = 300.0
 
+var dying = false
+
 var last_safe_pos = Vector2.ZERO
 var is_rolling = false
 var roll_timer = 0.0
@@ -50,7 +52,7 @@ func _ready() -> void:
 	$Weapon/Sword.hold()
 
 func _physics_process(delta: float) -> void:
-	if !GDSync.is_gdsync_owner(self) or paused: return
+	if !GDSync.is_gdsync_owner(self) or paused or dying: return
 
 	handle_timers(delta)
 
@@ -69,7 +71,7 @@ func start_roll():
 	roll_direction = Vector2(Input.get_axis("left", "right"), 0).normalized()
 	current_velocity = roll_direction * roll_speed
 
-func handle_timers(delta: float) -> void: 
+func handle_timers(delta: float) -> void: 	
 	if invulnerability_ticks > 0:
 		invulnerability_ticks -= delta
 		if invulnerability_ticks < 0:
@@ -121,7 +123,7 @@ func move(delta: float) -> void:
 		coyote_timer = 0
 		is_jumping = true
 	
-	animate(current_velocity)
+	animate()
 
 	if is_on_ceiling():
 		current_velocity.y = gravity_force * delta
@@ -129,7 +131,7 @@ func move(delta: float) -> void:
 	
 	move_and_slide()
  	
-func animate(vel):
+func animate():
 	if Input.is_action_pressed("right"):
 		$AnimatedSprite2D.play("walk")
 		$AnimatedSprite2D.flip_h = false
@@ -177,10 +179,11 @@ func damage(number):
 	if (invulnerability_ticks <= 0):
 		invulnerability_ticks = 1
 		$AnimationPlayer.play("invuln")
-		health -= 1
+		health -= number
 		
-		if health < 0:
+		if health <= 0:
 			$AnimatedSprite2D.play("die")
+			dying = true
 		
 		$Camera2D/UI/Control/Label.text = "Health: " + str(health) + "/" + str(max_health)
 
