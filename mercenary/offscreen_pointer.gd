@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var sprite = $Pointer
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if !GDSync.is_gdsync_owner(self):
 		return
 	

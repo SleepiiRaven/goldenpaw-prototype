@@ -251,7 +251,7 @@ func get_value_items_in_container(container : GridContainer) -> int:
 	
 	return total_value
 	
-func add_coins(value, scene):
+func add_coins(i_value, scene):
 	var coin
 	for child in scene.get_children():
 		if child.is_in_group("coins"):
@@ -260,10 +260,10 @@ func add_coins(value, scene):
 	
 	if coin == null:
 		var new_coins = coins_scn.instantiate()
-		new_coins.amount = value
+		new_coins.amount = i_value
 		scene.add_child(new_coins)
 	else:
-		coin.change_size(coin.amount + value)
+		coin.change_size(coin.amount + i_value)
 		
 func _on_timer_timeout() -> void: # counteroffer timer
 	var request = %Request

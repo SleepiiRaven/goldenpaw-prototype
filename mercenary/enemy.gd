@@ -9,9 +9,9 @@ var knockback_velocity = Vector2.ZERO
 
 func _ready() -> void:
 	if Global.is_multiplayer:
-		player = get_tree().get_root().get_node("Main/Mercenary/%Player")
+		player = get_tree().get_root().get_node("Main/Mercenary/Player")
 	else:
-		player = get_tree().get_root().get_node("Mercenary/%Player")
+		player = get_tree().get_root().get_node("Mercenary/Player")
 
 func _process(delta: float) -> void:
 	if !player:

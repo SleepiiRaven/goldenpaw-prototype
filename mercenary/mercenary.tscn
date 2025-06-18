@@ -17,7 +17,7 @@ script = ExtResource("1_u4c76")
 
 [node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
 position = Vector2(-429, 253)
-motion_scale = Vector2(0.1, 0.1)
+motion_scale = Vector2(0.05, 0.001)
 motion_mirroring = Vector2(6144, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
@@ -26,7 +26,7 @@ texture = ExtResource("2_dpqmg")
 
 [node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
 position = Vector2(-429, 253)
-motion_scale = Vector2(0.2, 0.2)
+motion_scale = Vector2(0.1, 0.002)
 motion_mirroring = Vector2(5451, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
@@ -36,7 +36,7 @@ texture = ExtResource("3_l38vv")
 
 [node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground"]
 position = Vector2(-429, 253)
-motion_scale = Vector2(0.3, 0.3)
+motion_scale = Vector2(0.15, 0.003)
 motion_mirroring = Vector2(5787, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3"]

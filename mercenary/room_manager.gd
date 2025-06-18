@@ -49,9 +49,6 @@ func next_room(room: Node2D) -> void:
 	
 	var previous_room = current_room
 	
-	var old_x = x
-	var old_y = y
-	
 	var dir_x = clamp(previous_room.global_position.direction_to(room.global_position).x, -1, 1)
 	var dir_y = clamp(previous_room.global_position.direction_to(room.global_position).y, -1, 1)
 	
@@ -106,17 +103,18 @@ func load_adjacent_rooms(coord):
 			load_room_at(new_coord)
 
 func unload_distant_rooms(coord):
-	var saved_rooms = []
+	var saving_rooms = []
 	
-	for offset in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN, Vector2i.ZERO]:
+	for offset in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN, Vector2i.ZERO, Vector2i(1, 1), Vector2i(-1, 1),
+		Vector2i(-1, -1), Vector2i(1, -1)]:
 		var new_coord = coord + offset
-		saved_rooms.append(new_coord)
+		saving_rooms.append(new_coord)
 	
 	for room in get_children():
 		if !("coords" in room):
 			continue
 		
-		if !saved_rooms.has(room.coords):
+		if !saving_rooms.has(room.coords):
 			unload_room_at(room.coords)
 
 

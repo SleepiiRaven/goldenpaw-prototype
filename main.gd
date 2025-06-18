@@ -25,8 +25,6 @@ func _enter_tree() -> void:
 	%TextChat.load_chat()
 	
 	for client_id in GDSync.lobby_get_all_clients():
-		var instance
-		
 		var role = GDSync.player_get_data(client_id, "role")
 		if role == "merchant":
 			GDSync.set_gdsync_owner($Merchant, client_id)
@@ -34,6 +32,7 @@ func _enter_tree() -> void:
 		elif role == "mercenary":
 			GDSync.set_gdsync_owner($Mercenary, client_id)
 			GDSync.call_func_on(client_id, $Mercenary.show)
+			GDSync.call_func_on(client_id, $Mercenary/ParallaxBackground.show)
 		else:
 			continue
 
