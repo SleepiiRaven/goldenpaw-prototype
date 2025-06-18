@@ -46,6 +46,7 @@ func unpause_player():
 func _ready() -> void:
 	if !GDSync.is_gdsync_owner(self): return
 	
+	$Camera2D.enabled = true
 	$Camera2D.make_current()
 	$Camera2D/UI/Control/Label.text = "Health: " + str(health) + "/" + str(max_health)
 	

@@ -21,20 +21,23 @@ func take_item_mercenary(item):
 func _enter_tree() -> void:
 	GDSync.disconnected.connect(disconnected)
 	
-	
 	%TextChat.load_chat()
 	
 	for client_id in GDSync.lobby_get_all_clients():
+		var instance
+		
 		var role = GDSync.player_get_data(client_id, "role")
 		if role == "merchant":
-			GDSync.set_gdsync_owner($Merchant, client_id)
-			GDSync.call_func_on(client_id, $Merchant.show)
+			instance = MERCHANT_SCENE.instantiate()
 		elif role == "mercenary":
-			GDSync.set_gdsync_owner($Mercenary, client_id)
-			GDSync.call_func_on(client_id, $Mercenary.show)
-			GDSync.call_func_on(client_id, $Mercenary/ParallaxBackground.show)
+			instance = MERCENARY_SCENE.instantiate()
 		else:
 			continue
+		
+		add_child(instance)
+		
+		GDSync.set_gdsync_owner(instance, client_id)
+			
 
 func disconnected():
 	get_tree().change_scene_to_file("res://menus/main_menu.tscn")

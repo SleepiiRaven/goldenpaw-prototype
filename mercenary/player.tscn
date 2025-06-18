@@ -187,6 +187,7 @@ position = Vector2(0, 25)
 shape = SubResource("CapsuleShape2D_1ayou")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
 position_smoothing_enabled = true
 position_smoothing_speed = 7.6
 
