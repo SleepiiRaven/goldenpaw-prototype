@@ -60,8 +60,8 @@ func next_room(room: Node2D) -> void:
 	load_adjacent_rooms(Vector2i(x, y))
 
 func can_move_to(_x, _y) -> bool:
-	var val = abs(_x) + abs(_y) <= RADIUS
-	return val
+	#var val = abs(_x) + abs(_y) <= RADIUS
+	return true
 
 func load_room_at(coord) -> Node2D:
 	if loaded_rooms.get(coord) != null:

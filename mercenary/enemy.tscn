@@ -1,7 +1,25 @@
-[gd_scene load_steps=5 format=3 uid="uid://ivsdubsr3rag"]
+[gd_scene load_steps=10 format=3 uid="uid://bpakpyxlvuvl8"]
 
 [ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="1_6i2om"]
 [ext_resource type="Script" uid="uid://damarq7x2wmqo" path="res://mercenary/enemy.gd" id="1_bb6x1"]
+
+[sub_resource type="Shader" id="Shader_3fevq"]
+code = "shader_type canvas_item;
+
+uniform vec4 flash_color : source_color;
+uniform float flash_value : hint_range(0.0, 1.0, 0.1);
+
+void fragment() {
+	vec4 texture_color = texture(TEXTURE, UV);
+	COLOR = mix(texture_color, flash_color, flash_value);
+	COLOR.a = texture_color.a;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_16082"]
+resource_local_to_scene = true
+shader = SubResource("Shader_3fevq")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_value = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bb6x1"]
 radius = 31.0
@@ -11,23 +29,72 @@ height = 62.0
 radius = 43.0
 height = 86.0
 
+[sub_resource type="Animation" id="Animation_f216q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_16082"]
+resource_name = "hit"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.00199573, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d4a13"]
+_data = {
+&"RESET": SubResource("Animation_f216q"),
+&"hit": SubResource("Animation_16082")
+}
+
 [node name="Enemy" type="CharacterBody2D" groups=["damage_player", "enemy"]]
 script = ExtResource("1_bb6x1")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(1, 0, 0, 1)
+material = SubResource("ShaderMaterial_16082")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_6i2om")
 
 [node name="HitBox" type="CollisionShape2D" parent="."]
+visible = false
 shape = SubResource("CapsuleShape2D_bb6x1")
 
 [node name="HurtBox" type="Area2D" parent="."]
+visible = false
 collision_layer = 3
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
 shape = SubResource("CapsuleShape2D_uy7bt")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_d4a13")
+}
+autoplay = "RESET"
+
+[node name="InvulnTimer" type="Timer" parent="."]
+wait_time = 0.5
+
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
 [connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

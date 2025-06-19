@@ -6,6 +6,7 @@ var player
 @export var health = 5
 
 var knockback_velocity = Vector2.ZERO
+var invuln = false
 
 func _ready() -> void:
 	if Global.is_multiplayer:
@@ -29,24 +30,34 @@ func _process(delta: float) -> void:
 
 
 func _on_hurt_box_body_entered(body: Node2D) -> void:
-	if (body.is_in_group("damage_enemies")):
+	if (body.is_in_group("damage_enemies")) and not invuln:
 		damage(body.damage, body.kb, body.global_position)
 		body.hit()
-		
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
-	if (area.is_in_group("damage_enemies")):
+	if (area.is_in_group("damage_enemies")) and not invuln:
 		damage(area.damage, area.kb, area.global_position)
 		area.hit()
 
-func damage(amount, kb, source : Vector2):
+func damage(amount, kb, source : Vector2):	
 	var kb_dir = (global_position - source).normalized()
 	knockback_velocity += kb_dir * kb
 	
 	health -= amount
+	
+	$AnimationPlayer.play("hit")
+	invuln = true
+	
 	if (health <= 0):
-		if (randi_range(0, 2) == 0):
-			var item_inst = item_scn.instantiate()
-			item_inst.global_position = global_position
-			get_parent().call_deferred("add_child", item_inst)
-		queue_free()
+		#if (randi_range(0, 2) == 0):
+		var item_inst = item_scn.instantiate()
+		item_inst.global_position = global_position
+		player.get_parent().call_deferred("add_child", item_inst)
+		
+		call_deferred("queue_free")
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "hit":
+		invuln = false
+		$AnimationPlayer.play("RESET")

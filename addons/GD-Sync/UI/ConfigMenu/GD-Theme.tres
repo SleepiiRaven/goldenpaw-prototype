@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=17 format=3 uid="uid://5whm1igkt23h"]
+[gd_resource type="Theme" load_steps=19 format=3 uid="uid://5whm1igkt23h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgnno"]
 content_margin_left = 15.0
@@ -119,6 +119,12 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15q4e"]
+bg_color = Color(0.260285, 0.25204, 0.361173, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ewqky"]
+bg_color = Color(0.544619, 0.13245, 0.22852, 1)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eb10s"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tcim6"]
@@ -143,5 +149,7 @@ LineEdit/colors/font_color = Color(1, 1, 1, 1)
 LineEdit/styles/focus = SubResource("StyleBoxFlat_rqrgd")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_w5agy")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_7410l")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_15q4e")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_ewqky")
 RichTextLabel/styles/focus = SubResource("StyleBoxEmpty_eb10s")
 RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_tcim6")

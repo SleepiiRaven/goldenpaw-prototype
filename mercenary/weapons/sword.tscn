@@ -1,0 +1,156 @@
+[gd_scene load_steps=14 format=3 uid="uid://b6fjnk7tonc7a"]
+
+[ext_resource type="Script" uid="uid://u4s20ww1oej5" path="res://mercenary/weapons/sword.gd" id="1_6u80x"]
+[ext_resource type="Texture2D" uid="uid://bnf17y7nvsakx" path="res://assets/weapons/File1.png" id="1_u83uf"]
+[ext_resource type="Texture2D" uid="uid://dmab3wehnjbx8" path="res://assets/weapons/File2.png" id="2_6u80x"]
+[ext_resource type="Texture2D" uid="uid://umck5qcoekmv" path="res://assets/weapons/File3.png" id="3_n4elf"]
+[ext_resource type="Texture2D" uid="uid://diejpgtfx4r0t" path="res://assets/weapons/File4.png" id="4_s40fh"]
+[ext_resource type="Texture2D" uid="uid://cr1svi2c15cf5" path="res://assets/weapons/File5.png" id="5_j240h"]
+[ext_resource type="Texture2D" uid="uid://65gqowsttbje" path="res://assets/weapons/File6.png" id="6_djvaw"]
+[ext_resource type="Script" uid="uid://fkan16y5dp4m" path="res://mercenary/weapons/weapon_hitbox.gd" id="8_n4elf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4sg1w"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_u83uf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6u80x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n4elf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s40fh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_j240h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_djvaw")
+}],
+"loop": false,
+"name": &"slash",
+"speed": 20.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6u80x"]
+radius = 96.0
+height = 256.0
+
+[sub_resource type="Animation" id="Animation_n4elf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"default", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_6u80x"]
+resource_name = "slash"
+length = 0.25
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"slash", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.133333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s40fh"]
+_data = {
+&"RESET": SubResource("Animation_n4elf"),
+&"slash": SubResource("Animation_6u80x")
+}
+
+[node name="Sword" type="Node2D"]
+z_index = 1
+script = ExtResource("1_6u80x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4sg1w")
+autoplay = "default"
+
+[node name="Area2D" type="Area2D" parent="." groups=["damage_enemies"]]
+script = ExtResource("8_n4elf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(120, 0)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_6u80x")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_s40fh")
+}

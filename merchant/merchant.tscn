@@ -1,24 +1,20 @@
-[gd_scene load_steps=13 format=3 uid="uid://cofj40k4umo18"]
+[gd_scene load_steps=11 format=3 uid="uid://cofj40k4umo18"]
 
 [ext_resource type="Script" uid="uid://d2wh23adkcdvs" path="res://merchant/merchant.gd" id="1_gb0to"]
 [ext_resource type="PackedScene" uid="uid://tm7umt7yc1at" path="res://clock_timer.tscn" id="2_35rwl"]
-[ext_resource type="Script" uid="uid://cnek4jaon36l2" path="res://merchant/journal.gd" id="2_fwvml"]
 [ext_resource type="Script" uid="uid://xelnrin1jtu3" path="res://merchant/item_container.gd" id="2_nugnb"]
 [ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="3_f70da"]
 [ext_resource type="PackedScene" uid="uid://cx53rjln5ks6" path="res://chat/voice_chat.tscn" id="4_ex5g3"]
 [ext_resource type="PackedScene" uid="uid://bud3kj6jkliwa" path="res://merchant/draggable_item.tscn" id="6_35rwl"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_fwvml"]
-font_color = Color(0, 0, 0, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_xtmu2"]
+font_size = 24
 
 [sub_resource type="LabelSettings" id="LabelSettings_gb0to"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fllc8"]
 font_color = Color(0, 0, 0, 1)
 outline_size = 4
-
-[sub_resource type="LabelSettings" id="LabelSettings_xtmu2"]
-font_size = 24
 
 [sub_resource type="LabelSettings" id="LabelSettings_nugnb"]
 
@@ -59,259 +55,6 @@ mouse_filter = 1
 clip_contents = true
 layout_mode = 2
 alignment = 1
-
-[node name="JournalHolder" type="ColorRect" parent="Background/GUI/TopRow"]
-clip_contents = true
-custom_minimum_size = Vector2(320, 0)
-layout_mode = 2
-mouse_filter = 1
-color = Color(0.67, 0.46364, 0.3752, 1)
-
-[node name="Journal" type="VBoxContainer" parent="Background/GUI/TopRow/JournalHolder"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("2_fwvml")
-
-[node name="Label" type="Label" parent="Background/GUI/TopRow/JournalHolder/Journal"]
-layout_mode = 2
-text = "Journal"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ColorRect" type="ColorRect" parent="Background/GUI/TopRow/JournalHolder/Journal"]
-layout_mode = 2
-size_flags_vertical = 3
-color = Color(0.91, 0.91, 0.7735, 1)
-
-[node name="Label" type="Label" parent="Background/GUI/TopRow/JournalHolder/Journal/ColorRect"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-label_settings = SubResource("LabelSettings_fwvml")
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Background/GUI/TopRow/JournalHolder/Journal"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Label" type="Label" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-text = "Family Names"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Huntington" type="Button" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-text = "Huntington"
-
-[node name="Jetterson" type="Button" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-text = "Jetterson"
-
-[node name="Dumbson" type="Button" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-text = "Dumbson"
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Label" type="Label" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2"]
-layout_mode = 2
-text = "Class"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Wizard" type="Button" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2"]
-layout_mode = 2
-text = "Wizard"
-
-[node name="Rogue" type="Button" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2"]
-layout_mode = 2
-text = "Rogue"
-
-[node name="Hunter" type="Button" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2"]
-layout_mode = 2
-text = "Hunter"
-
-[node name="Cleric" type="Button" parent="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2"]
-layout_mode = 2
-text = "Cleric
-"
-
-[node name="Spacer" type="Control" parent="Background/GUI/TopRow"]
-clip_contents = true
-custom_minimum_size = Vector2(32, 320)
-layout_mode = 2
-mouse_filter = 1
-
-[node name="TradingHolder" type="ColorRect" parent="Background/GUI/TopRow"]
-clip_contents = true
-custom_minimum_size = Vector2(320, 0)
-layout_mode = 2
-mouse_filter = 1
-color = Color(0.67, 0.46364, 0.3752, 1)
-
-[node name="Trading" type="VBoxContainer" parent="Background/GUI/TopRow/TradingHolder"]
-clip_contents = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="StockLabel" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading"]
-clip_contents = true
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-mouse_filter = 1
-text = "Stock"
-label_settings = SubResource("LabelSettings_gb0to")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="StockHover" type="ColorRect" parent="Background/GUI/TopRow/TradingHolder/Trading"]
-unique_name_in_owner = true
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 1
-color = Color(0.580392, 0.305882, 0.211765, 1)
-
-[node name="Stock" type="GridContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/StockHover" node_paths=PackedStringArray("can_move_to")]
-unique_name_in_owner = true
-clip_contents = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 3
-columns = 5
-script = ExtResource("2_nugnb")
-can_move_to = [NodePath("../../TradeWindow/RequestHolder/RequestHover/Request")]
-
-[node name="TradeWindow" type="HBoxContainer" parent="Background/GUI/TopRow/TradingHolder/Trading"]
-clip_contents = true
-custom_minimum_size = Vector2(0, 128)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="OfferHolder" type="VBoxContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow"]
-clip_contents = true
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/OfferHolder"]
-layout_mode = 2
-mouse_filter = 1
-text = "Offer"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="OfferHover" type="ColorRect" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/OfferHolder"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 1
-color = Color(0.579545, 0.307779, 0.210364, 1)
-
-[node name="Offer" type="GridContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/OfferHolder/OfferHover" node_paths=PackedStringArray("can_move_to")]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 3
-columns = 2
-script = ExtResource("2_nugnb")
-can_move_to = [NodePath("../../../../../../../BottomRow/InventoryHolder/VBoxContainer/InventoryHover/Inventory"), NodePath("../../../../../../../BottomRow/SendHolder/HBoxContainer/Send/SendHover/Send")]
-
-[node name="RequestHolder" type="VBoxContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow"]
-clip_contents = true
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/RequestHolder"]
-layout_mode = 2
-mouse_filter = 1
-text = "Request"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="RequestHover" type="ColorRect" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/RequestHolder"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 1
-color = Color(0.579545, 0.307779, 0.210364, 1)
-
-[node name="Request" type="GridContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/RequestHolder/RequestHover" node_paths=PackedStringArray("can_move_to")]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 3
-columns = 2
-script = ExtResource("2_nugnb")
-can_move_to = [NodePath("../../../../StockHover/Stock")]
-
-[node name="PatienceBar" type="ProgressBar" parent="Background/GUI/TopRow/TradingHolder/Trading"]
-unique_name_in_owner = true
-modulate = Color(0.462745, 0.952941, 0, 1)
-clip_contents = true
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-mouse_filter = 1
-value = 100.0
-show_percentage = false
-
-[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/PatienceBar"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Patience"
-label_settings = SubResource("LabelSettings_fllc8")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Timer" type="Timer" parent="Background/GUI/TopRow/TradingHolder/Trading/PatienceBar"]
-wait_time = 0.5
-one_shot = true
-
-[node name="ConfirmTrade" type="Button" parent="Background/GUI/TopRow/TradingHolder/Trading"]
-layout_mode = 2
-text = "Confirm Trade!"
-
-[node name="Spacer2" type="Control" parent="Background/GUI/TopRow"]
-clip_contents = true
-custom_minimum_size = Vector2(32, 0)
-layout_mode = 2
-mouse_filter = 1
 
 [node name="CustomerHolder" type="ColorRect" parent="Background/GUI/TopRow"]
 clip_contents = true
@@ -357,6 +100,183 @@ size_flags_vertical = 3
 texture = ExtResource("3_f70da")
 stretch_mode = 5
 
+[node name="Spacer" type="Control" parent="Background/GUI/TopRow"]
+clip_contents = true
+custom_minimum_size = Vector2(32, 400)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Stock" type="ColorRect" parent="Background/GUI/TopRow"]
+clip_contents = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 1
+color = Color(0.67, 0.46364, 0.3752, 1)
+
+[node name="Trading" type="VBoxContainer" parent="Background/GUI/TopRow/Stock"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StockLabel" type="Label" parent="Background/GUI/TopRow/Stock/Trading"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 1
+text = "Stock"
+label_settings = SubResource("LabelSettings_gb0to")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StockHover" type="ColorRect" parent="Background/GUI/TopRow/Stock/Trading"]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.580392, 0.305882, 0.211765, 1)
+
+[node name="Stock" type="GridContainer" parent="Background/GUI/TopRow/Stock/Trading/StockHover" node_paths=PackedStringArray("can_move_to")]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+columns = 5
+script = ExtResource("2_nugnb")
+can_move_to = [NodePath("../../../../TradingHolder/Trading/TradeWindow/RequestHolder/RequestHover/Request")]
+
+[node name="Spacer2" type="Control" parent="Background/GUI/TopRow"]
+clip_contents = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="TradingHolder" type="ColorRect" parent="Background/GUI/TopRow"]
+clip_contents = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 1
+color = Color(0.67, 0.46364, 0.3752, 1)
+
+[node name="Trading" type="VBoxContainer" parent="Background/GUI/TopRow/TradingHolder"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TradeWindow" type="HBoxContainer" parent="Background/GUI/TopRow/TradingHolder/Trading"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RequestHolder" type="VBoxContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/RequestHolder"]
+layout_mode = 2
+mouse_filter = 1
+text = "Request"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RequestHover" type="ColorRect" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/RequestHolder"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.579545, 0.307779, 0.210364, 1)
+
+[node name="Request" type="GridContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/RequestHolder/RequestHover" node_paths=PackedStringArray("can_move_to")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+columns = 2
+script = ExtResource("2_nugnb")
+can_move_to = [NodePath("../../../../../../Stock/Trading/StockHover/Stock")]
+
+[node name="OfferHolder" type="VBoxContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/OfferHolder"]
+layout_mode = 2
+mouse_filter = 1
+text = "Offer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OfferHover" type="ColorRect" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/OfferHolder"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.579545, 0.307779, 0.210364, 1)
+
+[node name="Offer" type="GridContainer" parent="Background/GUI/TopRow/TradingHolder/Trading/TradeWindow/OfferHolder/OfferHover" node_paths=PackedStringArray("can_move_to")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+columns = 2
+script = ExtResource("2_nugnb")
+can_move_to = [NodePath("../../../../../../../BottomRow/InventoryHolder/VBoxContainer/InventoryHover/Inventory"), NodePath("../../../../../../../BottomRow/SendHolder/HBoxContainer/Send/SendHover/Send")]
+
+[node name="PatienceBar" type="ProgressBar" parent="Background/GUI/TopRow/TradingHolder/Trading"]
+unique_name_in_owner = true
+modulate = Color(0.462745, 0.952941, 0, 1)
+clip_contents = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 1
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="Background/GUI/TopRow/TradingHolder/Trading/PatienceBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Patience"
+label_settings = SubResource("LabelSettings_fllc8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Background/GUI/TopRow/TradingHolder/Trading/PatienceBar"]
+wait_time = 0.5
+one_shot = true
+
+[node name="ConfirmTrade" type="Button" parent="Background/GUI/TopRow/TradingHolder/Trading"]
+layout_mode = 2
+text = "Confirm Trade!"
+
 [node name="Spacer2" type="Control" parent="Background/GUI"]
 clip_contents = true
 custom_minimum_size = Vector2(0, 32)
@@ -368,21 +288,15 @@ clip_contents = true
 layout_mode = 2
 alignment = 1
 
-[node name="ChatLoc" type="Control" parent="Background/GUI/BottomRow"]
-clip_contents = true
-custom_minimum_size = Vector2(320, 0)
-layout_mode = 2
-mouse_filter = 1
-
 [node name="Spacer" type="Control" parent="Background/GUI/BottomRow"]
 clip_contents = true
-custom_minimum_size = Vector2(32, 216)
+custom_minimum_size = Vector2(0, 216)
 layout_mode = 2
 mouse_filter = 1
 
 [node name="InventoryHolder" type="ColorRect" parent="Background/GUI/BottomRow"]
 clip_contents = true
-custom_minimum_size = Vector2(320, 0)
+custom_minimum_size = Vector2(1040, 0)
 layout_mode = 2
 mouse_filter = 1
 color = Color(0.67, 0.46364, 0.3752, 1)
@@ -416,10 +330,12 @@ color = Color(0.579545, 0.307779, 0.210364, 1)
 [node name="Inventory" type="GridContainer" parent="Background/GUI/BottomRow/InventoryHolder/VBoxContainer/InventoryHover" node_paths=PackedStringArray("can_move_to")]
 unique_name_in_owner = true
 clip_contents = true
-layout_mode = 2
-offset_top = 4.0
-offset_right = 320.0
-offset_bottom = 189.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 3
 columns = 4
 script = ExtResource("2_nugnb")
@@ -429,13 +345,8 @@ can_move_to = [NodePath("../../../../../TopRow/TradingHolder/Trading/TradeWindow
 layout_mode = 2
 item = "sword"
 
-[node name="Spacer2" type="Control" parent="Background/GUI/BottomRow"]
-clip_contents = true
-custom_minimum_size = Vector2(32, 216)
-layout_mode = 2
-mouse_filter = 1
-
 [node name="SendHolder" type="ColorRect" parent="Background/GUI/BottomRow"]
+visible = false
 clip_contents = true
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
@@ -588,13 +499,6 @@ text = "Done"
 
 [node name="VoiceChat" parent="." instance=ExtResource("4_ex5g3")]
 
-[connection signal="pressed" from="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer/Huntington" to="Background/GUI/TopRow/JournalHolder/Journal" method="_on_huntington_pressed"]
-[connection signal="pressed" from="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer/Jetterson" to="Background/GUI/TopRow/JournalHolder/Journal" method="_on_jetterson_pressed"]
-[connection signal="pressed" from="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer/Dumbson" to="Background/GUI/TopRow/JournalHolder/Journal" method="_on_dumbson_pressed"]
-[connection signal="pressed" from="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2/Wizard" to="Background/GUI/TopRow/JournalHolder/Journal" method="_on_wizard_pressed"]
-[connection signal="pressed" from="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2/Rogue" to="Background/GUI/TopRow/JournalHolder/Journal" method="_on_rogue_pressed"]
-[connection signal="pressed" from="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2/Hunter" to="Background/GUI/TopRow/JournalHolder/Journal" method="_on_hunter_pressed"]
-[connection signal="pressed" from="Background/GUI/TopRow/JournalHolder/Journal/HBoxContainer/VBoxContainer2/Cleric" to="Background/GUI/TopRow/JournalHolder/Journal" method="_on_cleric_pressed"]
 [connection signal="timeout" from="Background/GUI/TopRow/TradingHolder/Trading/PatienceBar/Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Background/GUI/TopRow/TradingHolder/Trading/ConfirmTrade" to="." method="_on_confirm_trade_pressed"]
 [connection signal="pressed" from="Background/GUI/BottomRow/SendHolder/HBoxContainer/Send/SendButton" to="." method="_on_send_button_pressed"]

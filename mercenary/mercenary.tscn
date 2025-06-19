@@ -1,7 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://cs6ppl50i77e6"]
+[gd_scene load_steps=12 format=3 uid="uid://cs6ppl50i77e6"]
 
 [ext_resource type="Script" uid="uid://d3wxerdv8dmh0" path="res://mercenary/mercenary.gd" id="1_u4c76"]
-[ext_resource type="PackedScene" uid="uid://d7tme7pgttan" path="res://mercenary/player.tscn" id="2_5qqoc"]
+[ext_resource type="PackedScene" uid="uid://bd8dihkdtby0m" path="res://mercenary/player.tscn" id="2_5qqoc"]
 [ext_resource type="Texture2D" uid="uid://dgpmkyr073noo" path="res://assets/Free/BG_3.png" id="2_dpqmg"]
 [ext_resource type="Script" uid="uid://bnu0ny4v312eh" path="res://mercenary/portal.gd" id="3_d8di8"]
 [ext_resource type="Texture2D" uid="uid://ckxcq6bh22lep" path="res://assets/Free/BG_2.png" id="3_l38vv"]
@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://bdfgu6dhltmjh" path="res://icon.svg" id="4_fqbmi"]
 [ext_resource type="PackedScene" uid="uid://bdm68b1e0kkld" path="res://mercenary/offscreen_pointer.tscn" id="5_o7xu8"]
 [ext_resource type="Script" uid="uid://duquyafc80msq" path="res://mercenary/room_manager.gd" id="10_l38vv"]
+[ext_resource type="Script" uid="uid://bva2f7mcrw41" path="res://mercenary/portable_portal.gd" id="11_3fto0"]
+[ext_resource type="Texture2D" uid="uid://b61icehrna5c4" path="res://assets/shiny.png" id="12_ebqn3"]
 
 [node name="Mercenary" type="Node2D"]
 script = ExtResource("1_u4c76")
@@ -93,8 +95,26 @@ grow_vertical = 2
 mouse_filter = 1
 color = Color(0, 0, 0, 1)
 
+[node name="PortalFollowPoint" type="Marker2D" parent="Player"]
+position = Vector2(-64, -64)
+
 [node name="RoomManager" type="Node2D" parent="."]
 script = ExtResource("10_l38vv")
+
+[node name="PauseTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="PortablePortal" type="CharacterBody2D" parent="." node_paths=PackedStringArray("player")]
+position = Vector2(-513, 199)
+script = ExtResource("11_3fto0")
+player = NodePath("../Player")
+
+[node name="Sprite2D" type="Sprite2D" parent="PortablePortal"]
+position = Vector2(16, 16)
+texture = ExtResource("12_ebqn3")
+
+[connection signal="timeout" from="PauseTimer" to="." method="_on_pause_timer_timeout"]
 
 [editable path="Player"]
 [editable path="Player/Camera2D/UI"]
