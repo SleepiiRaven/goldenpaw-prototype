@@ -1,6 +1,5 @@
 extends Node2D
 
-const RADIUS = 6
 const ROOM_SIZE = Vector2i(1024, 1024)
 
 const ROOM_TYPES = {
@@ -56,7 +55,7 @@ func next_room(room: Node2D) -> void:
 	y += dir_y
 	
 	current_room = room
-	unload_distant_rooms(Vector2i(x, y))
+	#unload_distant_rooms(Vector2i(x, y))
 	load_adjacent_rooms(Vector2i(x, y))
 
 func can_move_to(_x, _y) -> bool:
@@ -105,10 +104,9 @@ func load_adjacent_rooms(coord):
 func unload_distant_rooms(coord):
 	var saving_rooms = []
 	
-	for offset in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN, Vector2i.ZERO, Vector2i(1, 1), Vector2i(-1, 1),
-		Vector2i(-1, -1), Vector2i(1, -1)]:
-		var new_coord = coord + offset
-		saving_rooms.append(new_coord)
+	for dx in range(-1, 2):
+		for dy in range(-1, 2):
+			saving_rooms.append(coord + Vector2i(dx, dy))
 	
 	for room in get_children():
 		if !("coords" in room):

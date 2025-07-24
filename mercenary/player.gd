@@ -20,7 +20,7 @@ func _ready() -> void:
 	$Camera2D.make_current()
 	$Camera2D/UI/Control/Hud/Health.value = health
 	
-	switch_weapon("res://mercenary/weapons/sword.tscn")
+	switch_weapon("res://mercenary/weapons/staff.tscn")
 
 func _process(delta: float) -> void:
 	if !GDSync.is_gdsync_owner(self) or paused or dying or process_mode == PROCESS_MODE_DISABLED: return
@@ -75,6 +75,7 @@ func handle_timers(delta: float) -> void:
 @export var roll_duration = 0.25
 @export var roll_cooldown = 0.5
 @export var jump_velocity = -1000.0
+@export var flip_velocity = -700.0
 @export var gravity_force = 2500.0
 @export var terminal_velocity = 1250
 @export var coyote_time = 0.05
@@ -82,6 +83,7 @@ func handle_timers(delta: float) -> void:
 @export var acceleration = 5000.0
 @export var friction = 10000.0
 @export var air_friction = 750.0
+@export var flip_air_friction = 100.0
 
 var last_safe_pos = Vector2.ZERO
 var is_rolling = false
@@ -92,6 +94,7 @@ var invulnerability_ticks = 0.0
 var gravity = 0.0
 
 var is_jumping = false
+var is_flipping = false
 var coyote_timer = 0.0
 var jump_buffer_timer = 0.0
 
@@ -121,7 +124,12 @@ func move(delta: float) -> void:
 		if input_vector.x != 0:
 			current_velocity.x = move_toward(current_velocity.x, target_speed, acceleration * delta)
 		else:
-			var friction_to_use = friction if is_on_floor() else air_friction
+			var curr_air_friction = air_friction
+			
+			if is_flipping:
+				curr_air_friction = flip_air_friction
+			
+			var friction_to_use = friction if is_on_floor() else curr_air_friction
 			current_velocity.x = move_toward(current_velocity.x, 0, friction_to_use * delta)
 #
 	
@@ -129,15 +137,23 @@ func move(delta: float) -> void:
 			current_velocity.y += gravity_force * delta
 			current_velocity.y = clamp(current_velocity.y, -terminal_velocity, terminal_velocity)
 		else:
+			is_jumping = false
+			is_flipping = false
+			
 			current_velocity.y = 0
 			if is_on_floor_only():
 				last_safe_pos = global_position
 
-		if jump_buffer_timer > 0 and coyote_timer > 0:
+		if jump_buffer_timer > 0 and coyote_timer > 0: # JUMP
 			current_velocity.y = jump_velocity
 			jump_buffer_timer = 0
 			coyote_timer = 0
 			is_jumping = true
+		
+		if is_jumping and !Input.is_action_pressed("jump") and current_velocity.y < 0:
+			is_jumping = false
+			current_velocity.y = 0
+		
 		if is_on_ceiling():
 			current_velocity.y = gravity_force * delta
 			
@@ -150,18 +166,29 @@ func move(delta: float) -> void:
 func animate():
 	if Input.is_action_pressed("right"):
 		$AnimatedSprite2D.play("walk")
-		$AnimatedSprite2D.flip_h = false
-		$PortalFollowPoint.position = Vector2(-64, -64)
-		if curr_weapon:
-			curr_weapon.flip("right")
+		if $AnimatedSprite2D.flip_h and not is_flipping:
+			flip()
+			
+			if curr_weapon:
+				curr_weapon.flip("right")
 	elif Input.is_action_pressed("left"):
 		$AnimatedSprite2D.play("walk")
-		$AnimatedSprite2D.flip_h = true
-		$PortalFollowPoint.position = Vector2(64, -64)
-		if curr_weapon:
-			curr_weapon.flip("left")
+		if !$AnimatedSprite2D.flip_h and not is_flipping:
+			flip()
+			
+			if curr_weapon:
+				curr_weapon.flip("left")
 	else:
 		$AnimatedSprite2D.play("idle")
+
+func flip():
+	if Input.is_action_pressed("down") and is_jumping and !is_flipping:
+		current_velocity.y = flip_velocity
+		$Flip.play("flip")
+		is_flipping = true
+	else:
+		$AnimatedSprite2D.flip_h = !$AnimatedSprite2D.flip_h
+		$PortalFollowPoint.position.x = -$PortalFollowPoint.position.x
 
 func reset_to_last_pos():
 	global_position = last_safe_pos

@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkl57w5khocjh"]
+
+[ext_resource type="Script" uid="uid://d3sxtbcl36rjx" path="res://mercenary/weapons/arrow.gd" id="1_471eo"]
+[ext_resource type="Texture2D" uid="uid://g35tyqrww06e" path="res://assets/red_gem.png" id="2_kfn13"]
+[ext_resource type="Script" uid="uid://fkan16y5dp4m" path="res://mercenary/weapons/weapon_hitbox.gd" id="3_dw7xg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_471eo"]
+
+[node name="Arrow" type="CharacterBody2D"]
+script = ExtResource("1_471eo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_kfn13")
+
+[node name="Area2D" type="Area2D" parent="." groups=["damage_enemies"]]
+script = ExtResource("3_dw7xg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_471eo")

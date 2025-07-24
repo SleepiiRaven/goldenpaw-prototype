@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://btcuu82ffa3o2"]
+
+[ext_resource type="Script" uid="uid://di5pajuha125x" path="res://mercenary/weapons/staff.gd" id="1_r8ckr"]
+[ext_resource type="Script" uid="uid://de30cj45vhosg" path="res://mercenary/weapons/staff_laser.gd" id="2_srwyh"]
+
+[sub_resource type="Curve" id="Curve_srwyh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.461538, 1), 0.0, 0.0, 0, 0, Vector2(0.985348, 0.102234), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ci7sv"]
+curve = SubResource("Curve_srwyh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pw86i"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = -90.0
+initial_velocity_max = 90.0
+gravity = Vector3(0, 98, 0)
+scale_min = 3.0
+scale_max = 18.0
+scale_curve = SubResource("CurveTexture_ci7sv")
+
+[node name="Staff" type="Node2D" groups=["damage_enemies"]]
+script = ExtResource("1_r8ckr")
+
+[node name="StaffLaser" type="Node2D" parent="."]
+visible = false
+script = ExtResource("2_srwyh")
+
+[node name="Laser" type="RayCast2D" parent="StaffLaser" groups=["damage_enemies"]]
+
+[node name="Line2D" type="Line2D" parent="StaffLaser"]
+default_color = Color(2, 0.155, 0.415, 0.691)
+joint_mode = 1
+begin_cap_mode = 1
+end_cap_mode = 1
+
+[node name="End" type="GPUParticles2D" parent="StaffLaser"]
+self_modulate = Color(0.999334, 0.783491, 0.810428, 1)
+amount = 25
+lifetime = 0.2
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_pw86i")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

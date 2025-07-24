@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c85cj185sfjm2"]
+
+[ext_resource type="Script" uid="uid://bpasoue7lr6xi" path="res://mercenary/weapons/bow.gd" id="1_8rsn5"]
+
+[node name="Bow" type="Node2D"]
+script = ExtResource("1_8rsn5")
+
+[node name="ShootLoc" type="Marker2D" parent="."]

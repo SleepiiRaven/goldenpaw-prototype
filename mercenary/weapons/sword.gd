@@ -6,6 +6,12 @@ var durability = 50
 var impact_time = 0.1
 
 func primary():
+	if get_parent().get_node("AnimatedSprite2D").flip_h and not $AnimatedSprite2D.flip_h:
+		flip("left")
+	
+	if not get_parent().get_node("AnimatedSprite2D").flip_h and $AnimatedSprite2D.flip_h:
+		flip("right")
+	
 	if !$AnimationPlayer.is_playing():
 		$AnimationPlayer.play("slash")
 
