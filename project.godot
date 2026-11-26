@@ -16,11 +16,15 @@ publicKey="7eb278a54a01b7fa"
 privateKey="346b88084d8880a3"
 protectedMode=false
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="golden paw prototype"
 run/main_scene="uid://bw1lld73fo44l"
-config/features=PackedStringArray("4.4", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 
 [audio]
 
